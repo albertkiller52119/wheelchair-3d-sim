@@ -58,6 +58,7 @@ fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fiel
 <li>「目前規格」是報價單加上後來的決定：外傾角 2°、無推把、無拇指止滑條、特製側板，後輪固定 24″。後輪間距還沒確認，先用 1″。「小腿長」（男方 17″、女方 13.5″）先當成座布前緣到踏板的距離，這點也還要確認。</li>
 <li>坐墊是 ROHO：男方高 8.5 cm、女方高 5 cm，現在都是 8×9 顆。坐下後會被壓扁，厚度還沒量，先用 5.5 和 3.5 cm，量到後可以拉滑桿改。顆數對照 ROHO 尺寸表。</li>
 <li>配色選項照 TiLite 2026 年 3 月訂購單列出，車架固定為鈦原色緞面。螢幕色是示意，實際的橘、紅、金請看實體色樣。J3 背靠、碳纖側板、Natural-Fit LT 手推圈、輪胎和座布在訂購單上沒有顏色可選，所以維持原色。</li>
+<li>結果裡的「算進誤差」是把量測可能的誤差一起算：肩膀高度 ±2 cm（女方先抓少 7 至多 2 cm），臀部到膝窩 ±1.5 cm，其他身體尺寸和坐墊厚度 ±1 cm。這些誤差大小是經驗估計，不是實測。</li>
 <li>「雙手垂放」假設坐直、手臂放鬆，中指指尖落在肩膀正下方。手長是估計的，肩膀高度和手長差幾公分，指尖位置就會差幾公分。</li>
 <li>總寬用長間距的手推圈估算，後傾極限用人體各部位的平均重量估算，都不是原廠數字。小輪位置、踏板深度、側板外形、剎車位置和餐桌底座大小是示意。這個模型適合比較不同設定的差別，下單尺寸要以實際坐上去量的為準。</li>
 </ul></section></div>
@@ -112,6 +113,14 @@ function geo(k,c){
  g.sba=c.G-th/DEG;g.rampMax=Math.atan2(g.clear,g.PF[0]-g.cx)/DEG;
  return g}
 const rot=(g,p,a)=>{const x=p[0]-g.ax[0],y=p[1]-g.ax[1];return[g.ax[0]+x*Math.cos(a)-y*Math.sin(a),g.ax[1]+x*Math.sin(a)+y*Math.cos(a)]};
+/* 量測誤差：[少多少, 多多少] cm。逐項改動後以平方和開根號合併 */
+const TOL={thigh:[1.5,1.5],shank:[1,1],ua:[1,1],fa:[1,1],hl:[1,1],sT:[2,2],cu:[1,1]};
+function band(k,c){const b=BODY[k],g0=geo(k,c),out={},T2={...TOL,sT:k==='f'?[7,2]:TOL.sT};
+ for(const m of['elb','fx','fy','fit','kneeTop'])out[m]=[0,0];
+ for(const p in T2)[-1,1].forEach((d,i)=>{const v=d*T2[p][i];let g;if(p in c)g=geo(k,{...c,[p]:c[p]+v});else{const o=b[p];b[p]=o+v;g=geo(k,c);b[p]=o}
+  for(const m in out){const e=g[m]-g0[m];out[m][e<0?0:1]+=e*e}});
+ for(const m in out)out[m]=[g0[m]-Math.sqrt(out[m][0]),g0[m]+Math.sqrt(out[m][1])];
+ return out}
 function idealE(k,c){let best=null;for(let e=11;e<=19;e+=.5){const f=Math.abs(geo(k,{...c,E:e}).fit);if(!best||f<best[1])best=[e,f]}return best[0]}
 /* 情境：回傳障礙物位置（輪椅座標）與碰撞結果 */
 function solve(k){const g=geo(k,st.cfg[k]),e=st.env,r={g,a:0};
@@ -276,7 +285,8 @@ function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k];
  const r=solve(k),g=r.g,q=geo(k,PRE[k].q[1]);
  const fit=g.fit<-1?`腳大約懸空 ${f1(-g.fit)} cm`:g.fit>1?`膝蓋被頂高約 ${f1(g.fit)} cm`:'腳踩穩，大腿貼著坐墊';
  const cs=n=>(1.4375+1.6875*n)*IN,fits=(n,v)=>{const cm=v*IN,t={7:[31,35],8:[35,39.5],9:[39.5,44],10:[44,48.5]}[n];return cm<t[0]?1:cm>=t[1]?-1:0},fw=fits(c.nw,c.W),fd=fits(c.nd,b.D);
- const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${c.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${idealE(k,c)}″ 最貼合`],['膝窩到座布前緣',`約 ${f1(1+b.bp-b.D*IN)} cm`,'一般留 2.5 至 5 cm。實際會隨背靠裝的前後位置改變'],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(c.W*IN)} cm`,b.hip>c.W*IN?`臀部比座寬多 ${f1(b.hip-c.W*IN)} cm，側板可能壓到大腿外側，要實際試坐`:`左右共剩 ${f1(c.W*IN-b.hip)} cm`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°','參考範圍 100 至 120°，太小代表坐太低，太大代表坐太高'],['垂手時指尖對輪軸',finT(g),'以輪軸中心為準。常見的參考是指尖剛好垂到輪軸附近'],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
+ const bd=band(k,c),sg=(x,p,n)=>(x>=0?p:n)+' '+f1(Math.abs(x)),ie=idealE(k,c),gap=1+b.bp-b.D*IN,side=c.W*IN-b.hip,elV=bd.elb[0]>=100&&bd.elb[1]<=120?'整段都在參考範圍內':bd.elb[1]<100||bd.elb[0]>120?'整段都在參考範圍外':'有一部分超出參考範圍，留給後座高微調';
+ const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${c.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${ie}″ 最貼合。算進誤差是 ${f1(ie-(bd.fit[1]-bd.fit[0])/2/IN)} 至 ${f1(ie+(bd.fit[1]-bd.fit[0])/2/IN)}″，踏板要能上下調`],['膝窩到座布前緣',`約 ${f1(gap)} cm`,`算進誤差約 ${f1(gap-1.5)} 至 ${f1(gap+1.5)} cm。`+'一般留 2.5 至 5 cm。實際會隨背靠裝的前後位置改變'],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(c.W*IN)} cm`,b.hip>c.W*IN?`臀部比座寬多 ${f1(b.hip-c.W*IN)} cm，側板可能壓到大腿外側，要實際試坐。算進誤差是多 ${f1(Math.max(0,-side-1))} 至 ${f1(1-side)} cm`:`左右共剩 ${f1(side)} cm，算進誤差是${sg(side-1,'剩','不足')} 至剩 ${f1(side+1)} cm`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°',`算進誤差約 ${bd.elb[0].toFixed(0)} 至 ${bd.elb[1].toFixed(0)}°，${elV}。參考範圍 100 至 120°，太小代表坐太低，太大代表坐太高`],['垂手時指尖對輪軸',finT(g),`算進誤差，高低約${sg(bd.fy[0],'高','低')} 至${sg(bd.fy[1],'高','低')} cm。以輪軸中心為準，常見的參考是指尖剛好垂到輪軸附近`],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
  $('res').innerHTML=rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}<small>${x[2]}</small></dd></div>`).join('');
  let t,bad=false;
  if(st.scene==='flat')t=`${b.n}：踏板離地 ${f1(g.clear)} cm，${fit}。`;
@@ -291,6 +301,6 @@ const boot=d=>{if(d&&d.cfg){Object.assign(st,d);for(const k of['m','f'])st.cfg[k
 const hot=window.claude?.hot;hot?.snapshot?.(()=>JSON.parse(JSON.stringify(st)));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const ro=new ResizeObserver(draw);ro.observe(stage);
-window.__sim={geo,solve,st,PRE,sync};
+window.__sim={geo,band,solve,st,PRE,sync};
 }
 </script></body></html>
