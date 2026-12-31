@@ -53,12 +53,12 @@ fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fiel
 <h2>結果</h2><dl id="res"></dl></div>
 </div></main>
 <div class="band"><section><h2>看數字之前</h2><ul>
-<li>人形依你們給的身高和腿長、臂展縮放。沒量過的部位（女方的腿長、肩高、手臂長，兩人坐下後的坐墊厚度）用身材比例估計，誤差可能有 2 至 3 公分。</li>
+<li>人形依兩人實際量的尺寸：膝窩到鞋底、臀部到膝窩、坐墊面到肩膀、上臂、前臂和臀寬。手長、肩寬和坐下後的坐墊厚度還是估計。女方的坐墊面到肩膀（63 cm）以身高來看偏高，要再量一次；如果少 5 cm，手肘角度大約會少 12°。</li>
 <li>尺寸的量法依 TiLite ZR／ZRA 2026 年 3 月訂購單：前、後座高從地面量到座管上緣；座布前緣到踏板的距離不含坐墊；背角是背管對地面的角度。</li>
 <li>「目前規格」是報價單加上後來的決定：外傾角 2°、無推把、無拇指止滑條、特製側板，後輪固定 24″。後輪間距還沒確認，先用 1″。「小腿長」（男方 17″、女方 13.5″）先當成座布前緣到踏板的距離，這點也還要確認。</li>
 <li>坐墊是 ROHO：男方高 8.5 cm、女方高 5 cm，現在都是 8×9 顆。坐下後會被壓扁，厚度還沒量，先用 5.5 和 3.5 cm，量到後可以拉滑桿改。顆數對照 ROHO 尺寸表。</li>
 <li>配色選項照 TiLite 2026 年 3 月訂購單列出，車架固定為鈦原色緞面。螢幕色是示意，實際的橘、紅、金請看實體色樣。J3 背靠、碳纖側板、Natural-Fit LT 手推圈、輪胎和座布在訂購單上沒有顏色可選，所以維持原色。</li>
-<li>「雙手垂放」假設坐直、手臂放鬆，中指指尖落在肩膀正下方。肩膀高度和手長是估計的，差幾公分，指尖位置就會差幾公分。</li>
+<li>「雙手垂放」假設坐直、手臂放鬆，中指指尖落在肩膀正下方。手長是估計的，肩膀高度和手長差幾公分，指尖位置就會差幾公分。</li>
 <li>總寬用長間距的手推圈估算，後傾極限用人體各部位的平均重量估算，都不是原廠數字。小輪位置、踏板深度、側板外形、剎車位置和餐桌底座大小是示意。這個模型適合比較不同設定的差別，下單尺寸要以實際坐上去量的為準。</li>
 </ul></section></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -67,11 +67,11 @@ fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fiel
 const $=i=>document.getElementById(i),IN=2.54,DEG=Math.PI/180,T=THREE;
 const V=(x,y,z=0)=>new T.Vector3(x,y,z);
 const BODY={
- m:{n:'男方',H:175,W:15,D:17,FW:11,thigh:44,shank:39,tr:50,ua:33,fa:36,hl:19,sh:19,shell:7,cm:.167,shirt:0x2f5d8a,pants:0x33373d,hair:0x1d1a18,g:1},
- f:{n:'女方',H:158,W:14,D:16,FW:10,thigh:40,shank:35.5,tr:44.5,ua:29,fa:32,hl:17,sh:16.5,shell:4.5,cm:.234,shirt:0xb5475a,pants:0x4a4f63,hair:0x2a1c17,g:.87}};
+ m:{n:'男方',H:175,W:15,D:17,FW:11,thigh:39,shank:40,tr:50,ua:33.5,fa:36,hip:39,bp:45,hl:19,sh:19,shell:7,cm:.167,shirt:0x2f5d8a,pants:0x33373d,hair:0x1d1a18,g:1},
+ f:{n:'女方',H:158,W:14,D:16,FW:10,thigh:39.3,shank:37.5,tr:51.7,ua:33,fa:32,hip:37,bp:44.5,hl:17,sh:16.5,shell:4.5,cm:.234,shirt:0xb5475a,pants:0x4a4f63,hair:0x2a1c17,g:.87}};
 const PRE={
  m:{q:['目前規格',{C:20.5,D:18,E:17,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9}],s:['建議起點',{C:20.5,D:18.5,E:15,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9}]},
- f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9}],s:['建議起點',{C:18.5,D:17,E:13.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9}]}};
+ f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9}],s:['建議起點',{C:18.5,D:17,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9}]}};
 /* 配色：選項照訂購單 */
 const CO={k:['黑',0x1c1d1f],o:['橘',0xf26a12],r:['紅',0xc4161c],b:['藍',0x1f5fc4],w:['白',0xf4f4f2],p:['粉紅',0xf0569a],v:['紫',0x6a35a8],g:['綠',0x2f9e3f],y:['金',0xc99a2e],s:['銀',0xc9ccce]};
 const COLS={an:['前叉、前輪座、前輪蓋','陽極套組。選黑色以外的顏色要加價','kygvobr'],rw:['後輪款式','LX 可選輻條色；Design Lab LX 的輻條只有黑色，改選輪轂和輪框的顏色，價格較高',''],sp:['後輪輻條','','krbwopvg'],dl:['後輪輪轂和輪框','','ygbrvo'],hu:['前輪輪框','LiteSpeed-7 鋁合金前輪只有這兩色','ks']};
@@ -184,13 +184,13 @@ function chair(o,k,c,g){const b=BODY[k],hw=b.W*IN/2-1.3,fw=b.FW*IN/2+1.3,p3=(p,z
 function person(o,k,g){const b=BODY[k],s=b.g,sh=M(b.shirt),pa=M(b.pants),ha=M(b.hair,{roughness:.9});
  const tor=new T.Group();tor.position.set(g.hip[0],g.hip[1],0);tor.rotation.z=g.lean;o.add(tor);
  const L=b.tr,f=k==='f',pr=[[0,-6*s],[9,-5],[11,0],[10.2,L*.2],[f?8.8:9.8,L*.38],[f?9.6:10.8,L*.62],[10.6,L*.82],[8,L*.98],[4.5,L*1.06],[0,L*1.08]].map(p=>new T.Vector2(p[0]*s,p[1]));
- const t=add(tor,new T.LatheGeometry(new T.SplineCurve(pr).getPoints(40).map(p=>new T.Vector2(Math.max(0,p.x),p.y)),36),sh);t.scale.z=1.62;
+ const t=add(tor,new T.LatheGeometry(new T.SplineCurve(pr).getPoints(40).map(p=>new T.Vector2(Math.max(0,p.x),p.y)),36),sh);t.scale.z=b.hip/2/(11*s);
  rod(tor,V(1,L*1.0),V(3,L*1.0+11*s),5*s,4.7*s,skin,false);
  const hd=V(5,L+20*s,0),h=add(tor,new T.SphereGeometry(1,32,24),skin,hd);h.scale.set(9*s,11.6*s,7.6*s);
  const hr=add(tor,new T.SphereGeometry(1,32,20,0,Math.PI*2,0,Math.PI*.5),ha,hd.clone().add(V(-.7,1.2,0)));hr.scale.set(9.5*s,11.6*s,8.3*s);hr.rotation.z=.2;const nk=add(tor,new T.SphereGeometry(1,24,18),ha,hd.clone().add(V(-2.6*s,.5,0)));nk.scale.set(7.6*s,9*s,7.9*s);
  if(f){const p=add(tor,new T.SphereGeometry(1,20,16),ha,hd.clone().add(V(-6.5,-5,0)));p.scale.set(4.8,10.5,6.8)}
  rod(tor,V(0,L-2,-b.sh+1.5),V(0,L-2,b.sh-1.5),6*s,6*s,sh);add(tor,new T.SphereGeometry(1.3,12,10),skin,hd.clone().add(V(9*s,-1.5,0)));
- for(const z of[-1,1]){const hz=8.5*s*z,kz=8*s*z,az=6.5*s*z;
+ for(const z of[-1,1]){const hz=(b.hip/2-8*s)*z,kz=8*s*z,az=6.5*s*z;
   add(tor,new T.SphereGeometry(1.0,10,8),blk,hd.clone().add(V(7.9*s,1.2,2.9*s*z))).scale.set(.5,.8,.8);
   rod(o,V(g.hip[0],g.hip[1],hz),V(g.K[0],g.K[1],kz),8*s,5.9*s,pa);
   const kn=V(g.K[0],g.K[1],kz),an=V(g.A[0],g.A[1],az),ca=kn.clone().lerp(an,.35).add(V(-1.2,0,0));rod(o,kn,ca,5.7*s,5.4*s,pa);rod(o,ca,an,5.4*s,3.6*s,pa);
@@ -276,7 +276,7 @@ function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k];
  const r=solve(k),g=r.g,q=geo(k,PRE[k].q[1]);
  const fit=g.fit<-1?`腳大約懸空 ${f1(-g.fit)} cm`:g.fit>1?`膝蓋被頂高約 ${f1(g.fit)} cm`:'腳踩穩，大腿貼著坐墊';
  const cs=n=>(1.4375+1.6875*n)*IN,fits=(n,v)=>{const cm=v*IN,t={7:[31,35],8:[35,39.5],9:[39.5,44],10:[44,48.5]}[n];return cm<t[0]?1:cm>=t[1]?-1:0},fw=fits(c.nw,b.W),fd=fits(c.nd,b.D);
- const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${b.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${idealE(k,c)}″ 最貼合`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°','參考範圍 100 至 120°，太小代表坐太低'],['垂手時指尖對輪軸',finT(g),'以輪軸中心為準。常見的參考是指尖剛好垂到輪軸附近'],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
+ const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${b.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${idealE(k,c)}″ 最貼合`],['膝窩到座布前緣',`約 ${f1(1+b.bp-b.D*IN)} cm`,'一般留 2.5 至 5 cm。實際會隨背靠裝的前後位置改變'],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(b.W*IN)} cm`,`臀部比座寬多 ${f1(b.hip-b.W*IN)} cm。側板內側會不會壓到大腿外側，要實際試坐確認`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°','參考範圍 100 至 120°，太小代表坐太低'],['垂手時指尖對輪軸',finT(g),'以輪軸中心為準。常見的參考是指尖剛好垂到輪軸附近'],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
  $('res').innerHTML=rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}<small>${x[2]}</small></dd></div>`).join('');
  let t,bad=false;
  if(st.scene==='flat')t=`${b.n}：踏板離地 ${f1(g.clear)} cm，${fit}。`;
