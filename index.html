@@ -7,70 +7,88 @@
 <meta property="og:description" content="可以旋轉的 3D 輪椅，換顏色、調尺寸看看">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1c1d);--ink:light-dark(#17191b,#f1f0ec);--mut:light-dark(#54585c,#b4b5b3);--stage:light-dark(#d9d8d3,#33363a);--line:light-dark(#c9c8c2,#45484b);--acc:#e8590c;--acct:light-dark(#b84300,#ff9a5c);--bad:light-dark(#b3121d,#ff8a8a)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1c1d);--ink:light-dark(#17191b,#f1f0ec);--mut:light-dark(#54585c,#b4b5b3);--stage:light-dark(#d9d8d3,#33363a);--soft:light-dark(#efeeea,#292b2e);--line:light-dark(#d3d2cc,#45484b);--acc:#e8590c;--acct:light-dark(#b84300,#ff9a5c);--bad:light-dark(#b3121d,#ff8a8a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-header,main,section{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
-header{padding-block:20px 12px}
-h1{font-size:clamp(28px,4vw,38px);line-height:1.15;margin:0}
-h2{font-size:22px;margin:0 0 8px}p{margin:0 0 10px;max-width:68ch}
-.stage{position:relative;background:var(--stage);height:clamp(330px,56vh,600px)}
-canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.tag{position:absolute;transform:translate(-50%,-50%);background:var(--bg);color:var(--ink);padding:2px 9px;border-radius:4px;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}
-.tag.df{white-space:pre;text-align:center;line-height:1.35;border:2px solid var(--acc)}
-.leg{position:absolute;left:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:2px 14px;background:var(--bg);padding:4px 10px;border-radius:4px;font-size:14px;pointer-events:none}.leg[hidden]{display:none}.leg i{display:inline-block;width:22px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-#chg{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:8px}#chg li{margin:0;max-width:none}#chg button{width:100%;height:100%;text-align:left;display:block;padding:10px 14px}#chg b{display:block;font-size:18px;font-variant-numeric:tabular-nums}#chg s{color:var(--mut);font-weight:500}#chg em{font-style:normal;color:var(--acct)}#chg button[aria-pressed=true] :is(s,em){color:inherit}#chg span{display:block;font-weight:400;font-size:14px}
-.tag.sp{white-space:pre;text-align:center;line-height:1.3;font-size:13px;padding:2px 7px;border:2px solid #8a8d90}.tag.sp.ch{border-color:var(--acc)}
-#spec[hidden],#diffbox[hidden]{display:none}#spec table{border-collapse:collapse;width:100%;max-width:820px;font-variant-numeric:tabular-nums}#spec :is(th,td){text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}#spec thead th{color:var(--mut);font-weight:500}#spec tbody th{font-weight:500}#spec td small{display:block;font-size:14px;color:var(--mut)}#spec td.ch{font-weight:700;color:var(--acct)}#spec p{margin:10px 0 16px}
-#eff{margin-bottom:8px}#todo{margin:0 0 16px}
-.tag.bad{background:#b3121d;color:#fff}
-button{font:inherit;font-weight:500;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1{font-size:22px;line-height:1.2;margin:0;white-space:nowrap}h2{font-size:18px;margin:22px 0 4px}p{margin:0}
+button{font:inherit;font-weight:500;min-height:44px;padding:4px 12px;border:0;border-radius:6px;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}
+button:hover{background:light-dark(#0000000d,#ffffff14)}
+button[aria-pressed=true],button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px 40px;padding-bottom:28px}
-label.s{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:6px 0}
-label.s output{font-weight:700;font-variant-numeric:tabular-nums}
-label.s input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--acc)}
-dl{margin:0}dl div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-dt{color:var(--mut)}dd{margin:0;font-weight:700}dd small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
-.verdict{font-size:19px;font-weight:700;line-height:1.45;padding:14px 0 4px;max-width:none}.verdict.bad{color:var(--bad)}
-.band{background:var(--stage)}.band section{padding-block:28px}
-li{margin-bottom:6px;max-width:70ch}ul{padding-left:1.2em;margin:0}
-.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--acc)}
-.sw{display:inline-flex;align-items:center;gap:8px;padding:6px 12px}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #8a8d90;flex:none}
-fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fieldset small{display:block;font-size:14px;color:var(--mut)}fieldset .row{margin:8px 0 14px}
+/* 版面：電腦左圖右欄、一個畫面看完；手機上圖固定、下面捲動 */
+#app{display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr) clamp(330px,34vw,430px);grid-template-areas:"top side" "stage side" "views side" "read side";height:100%}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px}
+.seg{display:flex;gap:2px;background:var(--soft);border-radius:8px;padding:2px}.seg button{min-height:40px;flex:1}
+.stage{grid-area:stage;position:relative;background:var(--stage);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#views{grid-area:views;display:flex;justify-content:center;gap:2px;padding:4px 12px;border-bottom:1px solid var(--line)}
+#read{grid-area:read;display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:10px 20px 14px;gap:0 16px}
+#read div{display:flex;flex-direction:column}#read dt{font-size:14px;color:var(--mut)}#read dd{margin:0;font-size:24px;font-weight:700;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap}#read dd small{font-size:14px;font-weight:500}#read span{font-size:13px;color:var(--mut)}
+#read i{font-style:normal;font-weight:700;margin-left:6px}#read .no dd,.no b,.no i{color:var(--acct)}
+#side{grid-area:side;display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--bg)}
+#tabs{display:flex;gap:2px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--bg)}#tabs button{flex:1;padding-inline:4px}
+.pane{flex:1;overflow-y:auto;padding:14px 20px 28px;scrollbar-gutter:stable}
+#zoom{position:absolute;right:8px;top:8px;display:flex;gap:4px}#zoom button{width:44px;background:var(--bg);font-size:20px;padding:0}
+.tag{position:absolute;transform:translate(-50%,-50%);background:var(--bg);color:var(--ink);padding:2px 9px;border-radius:4px;font-size:14px;font-weight:700;white-space:nowrap;pointer-events:none}
+.tag.df{white-space:pre;text-align:center;line-height:1.35;border:2px solid var(--acc);pointer-events:auto;cursor:zoom-in}
+.tag.sp{white-space:pre;text-align:center;line-height:1.3;font-size:13px;padding:2px 7px;border:2px solid #8a8d90}.tag.sp.ch{border-color:var(--acc)}.tag.bad{background:#b3121d;color:#fff}
+.leg{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);display:flex;flex-wrap:wrap;gap:0 14px;background:var(--bg);padding:3px 10px;border-radius:4px;font-size:14px;pointer-events:none}.leg.up{bottom:auto;top:10px}.leg i{display:inline-block;width:20px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 #load{position:absolute;inset:0;display:grid;place-items:center}
+/* 尺寸列 */
+.pair{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.pair>span{color:var(--mut);white-space:nowrap}.pair .seg{flex:0 1 270px}.pair button{padding-inline:8px}
+.tip{font-size:14px;color:var(--mut);margin:0 0 10px;text-align:right}details{border-top:1px solid var(--line)}summary{display:flex;align-items:baseline;gap:10px;padding:11px 0;cursor:pointer;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:7px;height:7px;border:solid var(--mut);border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;align-self:center}details[open]>summary::before{transform:rotate(45deg)}
+summary span{margin-left:auto;font-weight:400;font-size:14px;color:var(--mut);white-space:nowrap}details[open]>summary span{display:none}
+label.s{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:2px 0 6px}label.s output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut);font-size:14px}label.s output b{font-size:17px;color:var(--ink)}label.s.ch output b{color:var(--acct)}
+label.s input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--ink)}label.s.ch input{accent-color:var(--acc)}label.s small{grid-column:1/-1;font-size:14px;line-height:1.45;color:var(--mut)}
+.fix{border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mut)}
+/* 情境、結果、配色、說明 */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chips button{background:var(--soft);padding-inline:4px}.chips button[aria-pressed=true]{background:var(--ink)}
+.verdict{font-size:20px;font-weight:700;line-height:1.45;margin:18px 0 12px}.verdict.bad{color:var(--bad)}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px}.chk input{width:20px;height:20px;accent-color:var(--acc)}
+#res{margin:0}#res h2:first-child{margin-top:0}#res div{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:8px 0;border-bottom:1px solid var(--line)}#res b{font-variant-numeric:tabular-nums}#res p{grid-column:1/-1;font-size:14px;color:var(--mut)}#res i{font-style:normal;font-size:14px;font-weight:700;margin-left:8px}
+fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:700;padding:0}fieldset small{display:block;font-size:14px;color:var(--mut)}.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.row button{background:var(--soft)}.row button[aria-pressed=true]{background:var(--ink)}
+.sw{display:inline-flex;align-items:center;gap:8px}.sw i{width:20px;height:20px;border-radius:50%;border:1px solid #8a8d90;flex:none}
+#p-note h2:first-child{margin-top:0}#p-note p{margin-bottom:10px}
+@media(max-width:1100px) and (min-width:761px){#read{grid-template-columns:repeat(4,1fr)}#read div:nth-child(5){display:none}#views button{padding-inline:8px}.top{padding-inline:14px}h1{font-size:19px}.chips{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){html,body{height:auto}#app{display:block}.top{padding:8px 16px}h1{font-size:20px}.seg button{padding-inline:10px}
+ #hold{position:sticky;top:0;z-index:2;background:var(--bg)}.stage{height:clamp(250px,38svh,420px)}#views{padding:2px 8px;gap:0;justify-content:space-between}#views button{padding-inline:7px;font-size:15px}
+ #read{grid-template-columns:repeat(4,auto);justify-content:space-between;padding:4px 16px 6px;gap:0 8px}#read div:nth-child(5),#read span{display:none}#read dt{font-size:13px}#read dd{font-size:18px}#read dd small{font-size:13px}
+ #side{border:0;border-top:1px solid var(--line)}#tabs{padding:4px 12px;position:sticky;top:var(--hh,0);z-index:2}.pane{overflow:visible;padding:12px 16px 40px;min-height:60svh}}
+@media(min-width:761px){#hold{display:contents}}
+@media(max-width:760px) and (max-height:560px){#hold,#tabs{position:static}.stage{height:70svh}}
 </style></head><body>
-<header><h1>輪椅坐姿模擬</h1></header>
-<div class="stage" id="stage"><div class="leg" id="leg" hidden><span><i style="background:#2f7de1"></i>報價單</span><span><i style="background:#e8590c"></i>調整後</span></div><div id="load">正在載入 3D 模型…</div></div>
-<main>
-<div class="row" id="views" role="group" aria-label="視角"></div>
-<p class="verdict" id="verdict" aria-live="polite"></p>
-<section id="spec" style="padding:0" hidden><h2 id="sh"></h2><table><thead><tr><th scope="col">項目</th><th scope="col">報價單</th><th scope="col">圖上現在</th></tr></thead><tbody id="sb"></tbody></table><p id="sn"></p></section>
-<section id="diffbox" style="padding:0"><h2 id="dh"></h2><ul id="chg"></ul><p id="eff"></p><p id="todo"></p></section>
-<div class="row" id="scenes" role="group" aria-label="情境"></div>
-<div class="row" id="who" role="group" aria-label="調整誰的輪椅"></div>
-<h2>配色</h2><div class="grid" id="col"></div>
-<div class="grid">
-<div><h2>尺寸</h2><div class="row" id="presets"></div><div id="ctl"></div>
-<label class="chk"><input type="checkbox" id="both">兩人並排顯示</label>
-<label class="chk"><input type="checkbox" id="bare">只看輪椅，隱藏人形</label></div>
-<div><div id="envbox"><h2>現場條件</h2><div id="env"></div></div>
-<h2>結果</h2><dl id="res"></dl></div>
-</div></main>
-<div class="band"><section><h2>看數字之前</h2><ul>
-<li>人形依兩人實際量的尺寸：膝窩到鞋底、臀部到膝窩、坐墊面到肩膀、上臂、前臂、臀寬、肩寬、肩膀到指尖和臂展。上臂加前臂和「肩膀到指尖」合起來對不上，所以手臂以肩膀到指尖和臂展為準，上臂和前臂略為縮短（男方共 2.4 cm，女方共 4.9 cm）。女方坐墊面到肩膀量到 51 cm，以身高比例看偏低，可能是量的時候背沒挺直，所以先用 53 cm，重量後再改。坐下後的坐墊厚度還是估計。</li>
-<li>尺寸的量法依 TiLite ZR／ZRA 2026 年 3 月訂購單：前、後座高從地面量到座管上緣；座布前緣到踏板的距離不含坐墊；背角是背管對地面的角度。</li>
-<li>「目前規格」是報價單加上後來的決定：外傾角 2°、無推把、無拇指止滑條、特製側板，後輪固定 24″。後輪間距還沒確認，先用 1″。「小腿長」（男方 17″、女方 13.5″）先當成座布前緣到踏板的距離，這點也還要確認。</li>
-<li>坐墊是 ROHO：男方高 8.5 cm、女方高 5 cm，現在都是 8×9 顆。坐下後會被壓扁，厚度還沒量，先用 5.5 和 3.5 cm，量到後可以拉滑桿改。顆數對照 ROHO 尺寸表。</li>
-<li>硬式背靠是 JAY J3 PA（後背淺包型）：寬、高和 2.2″ 的兩側包覆照原廠訂購指南。厚度、邊角和五金外形是示意。下緣高度、貼合面離背管 2.5 cm、骨盆後上緣和肩胛骨下緣的位置都是估計，要在試裝時量。</li>
-<li>配色選項照 TiLite 2026 年 3 月訂購單列出，車架固定為鈦原色緞面。螢幕色是示意，實際的橘、紅、金請看實體色樣。J3 背靠、碳纖側板、Natural-Fit LT 手推圈、輪胎和座布在訂購單上沒有顏色可選，所以維持原色。</li>
-<li>結果裡的「算進誤差」是把量測可能的誤差一起算：肩膀高度 ±2 cm，臀部到膝窩 ±1.5 cm，其他身體尺寸和坐墊厚度 ±1 cm。這些誤差大小是經驗估計，不是實測。</li>
-<li>「雙手垂放」假設坐直、手臂放鬆，中指指尖落在肩膀正下方。手臂長度依肩膀到指尖和臂展換算，肩膀高度或手臂長差幾公分，指尖位置就會差幾公分。</li>
-<li>總寬用長間距的手推圈估算，後傾極限用人體各部位的平均重量估算，都不是原廠數字。小輪位置、踏板深度、側板外形、剎車位置和餐桌底座大小是示意。這個模型適合比較不同設定的差別，下單尺寸要以實際坐上去量的為準。</li>
-</ul></section></div>
+<div id="app">
+<header class="top"><h1>輪椅坐姿模擬</h1><div class="seg" id="who" role="group" aria-label="看誰的輪椅"></div></header>
+<div id="hold">
+<div class="stage" id="stage"><div class="leg" id="leg" hidden></div><div id="zoom"><button type="button" id="zin" aria-label="放大">＋</button><button type="button" id="zout" aria-label="縮小">－</button></div><div id="load">正在載入 3D 模型…</div></div>
+<div id="views" role="group" aria-label="視角"></div>
+<dl id="read"></dl>
+</div>
+<main id="side">
+<div id="tabs" role="tablist" aria-label="面板"></div>
+<section class="pane" id="p-size" role="tabpanel" aria-labelledby="tabs-size">
+<div class="pair"><span>套用</span><div class="seg" id="presets" role="group" aria-label="套用一組尺寸"></div></div>
+<div class="pair"><span>圖上看</span><div class="seg" id="show" role="group" aria-label="圖上顯示什麼"></div></div>
+<p class="tip" id="tip"></p><div id="ctl"></div><p class="fix" id="fix"></p></section>
+<section class="pane" id="p-try" role="tabpanel" aria-labelledby="tabs-try" hidden><div class="chips" id="scenes" role="group" aria-label="情境"></div><p class="verdict" id="verdict" aria-live="polite"></p><div id="env"></div><label class="chk"><input type="checkbox" id="bare">隱藏人形，只看輪椅</label></section>
+<section class="pane" id="p-res" role="tabpanel" aria-labelledby="tabs-res" hidden><div id="res"></div></section>
+<section class="pane" id="p-col" role="tabpanel" aria-labelledby="tabs-col" hidden><div id="col"></div></section>
+<section class="pane" id="p-note" role="tabpanel" aria-labelledby="tabs-note" hidden>
+<h2>這個模型能做什麼</h2><p>適合比較「改了會差多少」。真正下單的尺寸，要以實際坐上去量的為準。</p>
+<h2>尺寸怎麼來</h2>
+<p>「報價單」是原本的報價，加上後來決定的外傾角 2°、不裝推把、特製側板和 24″ 後輪。報價單上的「小腿長」先當成座布到踏板的距離，還要和廠商確認。</p>
+<p>量法照 TiLite 2026 年 3 月訂購單：座高從地面量到座管上緣，座布到踏板不含坐墊，背管角度是和地面的夾角。</p>
+<h2>身體尺寸</h2>
+<p>人形照兩人實際量的尺寸做。上臂加前臂和臂展對不起來，所以手臂縮短一點：男方 2.4 cm、女方 4.9 cm。</p>
+<p>「含誤差」是把量測可能的落差算進去：肩膀高度 ±2 cm，臀部到膝窩和背靠前後位置 ±1.5 cm，其他 ±1 cm。這是經驗值，不是實測。</p>
+<h2>哪些是估的</h2>
+<p>坐下後的坐墊厚度、骨盆和肩胛骨的位置、總寬、後翻極限都是估算。小輪位置、側板、剎車、背靠五金和餐桌底座是示意。</p>
+<p>J3 背靠的寬、高和 2.2″ 包覆深度照原廠指南，坐墊顆數照 ROHO 尺寸表。螢幕顏色和實品會有落差，選色請看色樣。</p>
+</section>
+</main></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -87,7 +105,7 @@ const CO={k:['黑',0x1c1d1f],o:['橘',0xf26a12],r:['紅',0xc4161c],b:['藍',0x1f
 const COLS={an:['前叉、前輪座、前輪蓋','陽極套組。選黑色以外的顏色要加價','kygvobr'],rw:['後輪款式','LX 可選輻條色；Design Lab LX 的輻條只有黑色，改選輪轂和輪框的顏色，價格較高',''],sp:['後輪輻條','','krbwopvg'],dl:['後輪輪轂和輪框','','ygbrvo'],hu:['前輪輪框','LiteSpeed-7 鋁合金前輪只有這兩色','ks']};
 const RW={lx:'Spinergy LX',dl:'Design Lab LX'},COL0={m:{an:'o',rw:'lx',sp:'o',dl:'o',hu:'k'},f:{an:'k',rw:'lx',sp:'w',dl:'v',hu:'k'}};
 const st={col:JSON.parse(JSON.stringify(COL0)),who:'m',both:false,scene:'spec',view:'s',cfg:{m:{...PRE.m.s[1]},f:{...PRE.f.s[1]}},env:{door:70,up:8,curb:10,pitch:0,go:100,ramp:12,under:74,base:9}};
-const SC={spec:'尺寸規格',diff:'前後比較',flat:'平地',hang:'雙手垂放',j3:'硬式背靠',curb:'遇到坎',ramp:'斜坡底',up:'上坡後傾',door:'過門',table:'餐桌'};
+
 
 /* ---------- 側面幾何，單位公分，x 向前，原點在背管底的地面 ---------- */
 function geo(k,c){
@@ -150,7 +168,6 @@ function solve(k){const g=geo(k,st.cfg[k]),e=st.env,r={g,a:0};
 
 /* 前後比較：和報價單規格相差的尺寸 */
 const DN={W:['座寬','加寬','縮窄'],C:['前座高','升高','降低'],D:['後座高','升高','降低'],E:['座布前緣到踏板','加長，踏板往下移','縮短，踏板往上移'],G:['背管角度','往後倒','往前立'],H:['重心位置','往前移，推起來較輕、較容易後翻','往後移，較不容易後翻、推起來稍重'],K:['外傾角','增加','減少'],J:['後輪間距','增加','減少'],cas:['小輪直徑','加大','縮小'],nw:['坐墊寬度顆數','增加','減少'],nd:['坐墊深度顆數','增加','減少'],bw:['背靠寬度','加寬','縮窄'],bh:['背靠高度','加高，多托住一點腰','降低'],bl:['背靠下緣高度','往上裝','往下裝'],bf:['背靠前後位置','往前裝','往後裝'],ba:['背靠角度微調','往後倒','往前立']};
-const TODO={m:'還沒套用、要先量：背靠寬度 14″ 或 16″。原廠看背靠會托到的軀幹最寬處，33 cm 以內選 14″，33 至 38 cm 選 16″。但 16″ 原廠是配 16 至 18″ 的背管，裝在 15″ 座寬上幾乎貼到側板，要先試裝。可以拉下面的「背靠寬度」看差別。',f:'還沒套用、要試坐才能決定：臀寬 36 cm 比座寬 14″ 多 0.4 cm，還在量測誤差內。先維持 14″，和 15″ 比較後再決定，可以拉下面的「座寬」看差別。'};
 function changes(k){const q=PRE[k].q[1],c=st.cfg[k];return Object.keys(DN).filter(p=>Math.abs(q[p]-c[p])>1e-6).map(p=>{const d=c[p]-q[p],a=/^(G|K|ba|bl|bf)$/.test(p),n=/^n/.test(p),u=/^b[lf]$/.test(p)?' cm':a?'°':n?' 顆':'″',v=Math.abs(d);
  return{p,name:DN[p][0],a:q[p]+u,b:c[p]+u,way:DN[p][d>0?1:2],amt:a||n?v+u:v+'″（'+(v*IN).toFixed(1)+' cm）',cm:a||n?v+u:(v*IN).toFixed(1)+' cm'}})}
 let fd='';const dg=()=>st.scene==='diff'||st.scene==='spec';
@@ -256,7 +273,7 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=chang
  [[g0,q,oldM,5],[g,c,newM,6]].forEach(([G,C,m,o])=>{const hw=C.W*IN/2-1.3;for(const s of front?[-1,1]:[1]){
    seg([[G.P[0]+G.back[0]*28,G.P[1]+G.back[1]*28],G.P,G.F,G.B,G.T,[G.PF[0],G.T[1]]],hw*s,m,o);
    if((has('H')||has('K')||has('J')||has('W'))&&s===1||front){const t=new T.Mesh(new T.TorusGeometry(G.R,.4,6,80),m);t.position.set(G.ax[0],G.ax[1],G.axz*s);t.rotation.x=-s*G.ca;t.renderOrder=o;L.add(t);if(!front){const d=new T.Mesh(new T.SphereGeometry(1.1,16,12),m);d.position.set(G.ax[0],G.ax[1],G.axz);d.renderOrder=o;L.add(d)}}}});
- const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p)return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);tags[tags.length-1][1].classList.add('df')};
+ const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p)return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);const E=tags[tags.length-1][1];E.classList.add('df');E.dataset.p=p;E.tabIndex=0;E.setAttribute('role','button')};
  const each=f=>{f(g0,q,oldM,0,5);f(g,c,newM,1,6)};
  if(!front){
   if(has('E')&&(!fd||fd==='E'))each((G,C,m,i,o)=>{const x=16+i*3;bar(V(G.B[0]+x,G.B[1],z),V(G.T[0]+x,G.T[1],z),V(1,0,0),m,o)});
@@ -266,7 +283,7 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=chang
   if(has('bh')&&(!fd||fd==='bh'))each((G,C,m,i,o)=>{const x=-15+i*3;bar(V(x,G.P[1]+C.bl,z),V(x,G.P[1]+G.bTop,z),V(1,0,0),m,o)});
   const sm=stage.clientWidth<560;
   lab('E',g.T[0]+(sm?14:16),fd?g.T[1]+18:-6);lab('C',g.F[0]+(sm?22:34),g.F[1]+(fd?6:14));lab('D',sm?-22:-34,g.P[1]+(fd?6:22));lab('H',4,fd?22:4);
-  lab('bh',sm?16:20,g.P[1]+(fd?g.bTop+5:36));for(const[p,x,y]of[['bw',20,g.P[1]+24],['bl',-20,g.P[1]+8],['bf',16,g.P[1]+14],['ba',-20,g.P[1]+44],['W',20,g.P[1]+30],['G',-8,g.P[1]+46],['K',10,82],['J',30,70],['cas',g.cx,-8]])lab(p,x,y)}
+  lab('bh',sm?16:20,g.P[1]+(fd?g.bTop+5:36));for(const[p,x,y]of[['bw',38,g.P[1]-4],['bl',-20,g.P[1]+8],['bf',16,g.P[1]+14],['ba',-20,g.P[1]+44],['W',38,g.P[1]-22],['G',-8,g.P[1]+46],['K',8,34],['J',8,20],['cas',g.cx,-8]])lab(p,x,y)}
  else{if(has('W'))each((G,C,m,i,o)=>{const y=g.F[1]+10+i*3,h=C.W*IN/2;bar(V(g.F[0],y,-h),V(g.F[0],y,h),V(0,1,0),m,o)});
   if(Math.abs(g.wide-g0.wide)>.05){each((G,C,m,i,o)=>bar(V(50,3-i*3,-G.wide/2),V(50,3-i*3,G.wide/2),V(0,1,0),m,o));tag(at(50,-9,0),'總寬 '+g0.wide.toFixed(1)+' → '+g.wide.toFixed(1)+' cm')}
   if(has('bw')){each((G,C,m,i,o)=>{const y=g.P[1]+g.bTop+4+i*3,h=C.bw*IN/2;bar(V(0,y,-h),V(0,y,h),V(0,1,0),m,o)});lab('bw',0,g.P[1]+g.bTop+18,0)}
@@ -292,9 +309,6 @@ function drawSpec(L,k,g,at){const c=st.cfg[k],b=BODY[k],ch=changes(k),has=p=>ch.
  bar(V(-14,g.P[1]+c.bl,z),V(-14,g.P[1]+g.bTop,z),X,'bh');t(sm?10:6,g.P[1]+g.bTop+8,z,v('背靠高',c.bh),'bh');
  t(sm?-28:-34,g.P[1]+(sm?28:25),z,'背管角度\n'+c.G+'°','G');
  bar(V(0,15,z),V(g.ax[0],15,z),Y,'H');t(3,5,z,v('重心位置',c.H),'H')}
-function specUI(k,c,g,q){const b=BODY[k],o=PRE[k].q[1],ch=changes(k),on=(...p)=>p.some(x=>ch.some(e=>e.p===x)),two=(f,...p)=>[f(o),f(c),on(...p)],i=p=>two(x=>inch(x[p]),p),cu=k==='m'?'8.5':'5';
- const rows=[['座寬',...i('W')],['座深',inch(b.D),inch(b.D),0],['前座高',...i('C')],['後座高',...i('D')],['前後座高差',...two(x=>((x.C-x.D)*IN).toFixed(1)+' cm','C','D')],['座布前緣到踏板',...i('E')],['踏板寬',inch(b.FW),inch(b.FW),0],['踏板離地（估算）',q.clear.toFixed(1)+' cm',g.clear.toFixed(1)+' cm',Math.abs(q.clear-g.clear)>.05],['前管角度','85°','85°',0],['背管角度（對地）',...two(x=>x.G+'°','G')],['背管高度','11″ / 27.9 cm','11″ / 27.9 cm',0],['重心位置',...i('H')],['後輪',...two(x=>x.wh+'″')],['後輪外傾角','0°，要更正為 2°',c.K+'°',1],['後輪間距（待確認）','沒寫',inch(c.J),0],['小輪',...i('cas')],['硬式背靠','J3 PA 寬 '+o.bw+'″ × 高 '+o.bh+'″','J3 PA 寬 '+c.bw+'″ × 高 '+c.bh+'″',on('bw','bh')],['坐墊','沿用現有的','ROHO 高 '+cu+' cm，'+c.nw+'×'+c.nd+' 顆',on('nw','nd')],['總寬（估算）',q.wide.toFixed(1)+' cm',g.wide.toFixed(1)+' cm',Math.abs(q.wide-g.wide)>.05]];
- $('sh').textContent=b.n+'的尺寸規格';$('sb').innerHTML=rows.map(x=>`<tr><th scope="row">${x[0]}</th><td>${x[1]}</td><td${x[3]?' class="ch"':''}>${x[2]}</td></tr>`).join('');$('sn').textContent=TODO[k]}
 function build(){clearAll();const list=st.both?['m','f']:[st.who];
  for(const k of list){const r=solve(k),g=r.g,b=BODY[k],L=new T.Group();L.position.set(-35,0,list.length>1?(k==='m'?-52:52):0);world.add(L);
   const mv=new T.Group();mv.position.set(g.ax[0],g.ax[1],0);mv.rotation.z=r.a;L.add(mv);const o=new T.Group();o.position.set(-g.ax[0],-g.ax[1],0);mv.add(o);
@@ -328,7 +342,7 @@ function build(){clearAll();const list=st.both?['m','f']:[st.who];
  }draw()}
 
 /* ---------- 視角 ---------- */
-const VIEWS={q:['斜前方',.72,1.28],s:['正側面',0,1.5],f:['正前方',1.45,1.36],b:['斜後方',-.75,1.2],c:['前輪近看',.8,1.35],r:['後輪近看',.35,1.4],k:['背靠近看',-.95,1.25]};let foc='',az=0,po=1.5,zoom=1;
+const VIEWS={s:['側面',0,1.5],f:['正面',1.45,1.36],q:['斜前',.72,1.28],b:['斜後',-.75,1.2],c:['前輪',.8,1.35],r:['後輪',.35,1.4],k:['背靠',-.95,1.25]};let foc='',az=0,po=1.5,zoom=1;
 function draw(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;const two=st.both,need=two&&Math.abs(az)>.3?265:215;let dist=zoom*Math.max(172/(2*Math.tan(15*DEG)),need/(2*Math.tan(15*DEG)*cam.aspect))*1.12;const c=V(st.scene==='flat'?-5:8,66,0);
  if(foc){const g=geo(st.who,st.cfg[st.who]);c.set(...(foc==='k'?[-37,g.P[1]+(st.scene==='j3'?24:16),0]:foc==='c'?[g.cx-33,14,8]:[g.ax[0]-35,30,g.axz]));dist=zoom*(foc==='c'?105:foc==='k'?(st.scene==='j3'?145:115):165)/Math.min(1,cam.aspect)}
  if(dg()&&!foc){const g=geo(st.who,st.cfg[st.who]),F={E:[(g.B[0]+g.T[0])/2+10,(g.B[1]+g.T[1])/2],C:[g.F[0]+18,g.F[1]-6],D:[-14,g.P[1]-6],H:[5,24],bh:[2,g.P[1]+14]}[st.view==='f'?'':fd],k=2*Math.tan(15*DEG);c.set((F?F[0]:st.view==='f'?19:22)-35,F?F[1]:35,g.axz*(st.view==='s'?1:0));dist=zoom*Math.max((F?58:98)/k,(F?58:st.view==='f'?128:142)/(k*cam.aspect))}
@@ -343,61 +357,92 @@ const zm=f=>{zoom=Math.max(.35,Math.min(1.5,zoom*f));draw()};
 /* ---------- 介面 ---------- */
 const press=(id,v)=>$(id).querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 function btns(id,o,fn){$(id).innerHTML=Object.entries(o).map(([k,t])=>`<button type="button" id="${id}-${k}" data-v="${k}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
-const FL=[['W','座寬',14,16,1,'″'],['C','前座高',16,21,.5,'″'],['D','後座高',14.5,20,.5,'″'],['E','座布前緣到踏板',13.5,19,.5,'″'],['G','背管對地角度',80,101,3,'°'],['H','重心位置（後輪軸往前）',0,5,.25,'″'],['K','後輪外傾角',0,6,2,'°'],['J','後輪間距',1,1.25,.25,'″'],['cas','小輪直徑',4,5,1,'″'],['nw','坐墊寬度方向',7,9,1,' 顆'],['nd','坐墊深度方向',8,10,1,' 顆'],['cu','坐下後坐墊厚度',1.5,8.5,.5,' cm'],['sT','坐墊面到肩膀頂端',46,66,.5,' cm'],['bw','背靠寬度',12,16,2,'″'],['bh','背靠高度',6.5,9.5,1.5,'″'],['bl','背靠下緣離座布',4,14,.5,' cm'],['bf','背靠貼合面離背管',0,6,.5,' cm'],['ba','背靠角度微調（五金）',-6,10,1,'°']];
-const EL={spec:[],diff:[],curb:[['curb','坎的高度',2,20,1,' cm'],['pitch','翹輪角度',0,20,1,'°'],['go','往前靠近',0,100,5,'%']],ramp:[['ramp','斜坡角度',3,30,1,'°']],up:[['up','上坡角度',0,20,1,'°']],door:[['door','門框淨寬',55,90,1,' cm']],hang:[],j3:[],table:[['under','桌板下緣高度',62,78,1,' cm'],['base','桌腳底座高度',2,18,1,' cm']],flat:[]};
-const sl=(p,a)=>a.map(([k,t,lo,hi,s,u])=>`<label class="s" for="${p}${k}"><span>${t}</span><output id="o${p}${k}"></output><input type="range" id="${p}${k}" data-k="${k}" data-u="${u}" min="${lo}" max="${hi}" step="${s}"></label>`).join('');
-$('ctl').innerHTML=sl('c',FL);
-const say=(e,v)=>{const u=e.dataset.u;$('o'+e.id).textContent=v+u+(u==='″'?`（${(v*IN).toFixed(1)} cm）`:'')};
-$('ctl').oninput=e=>{st.cfg[st.who][e.target.dataset.k]=+e.target.value;sync()};
+const f1=x=>x.toFixed(1),sg=(x,p,n)=>(x>=0?p:n)+' '+f1(Math.abs(x));
+/* 尺寸列：[代號, 名稱, 最小, 最大, 間隔, 單位] */
+const GR=[['車架',c=>`寬 ${c.W}″，高 ${c.C}／${c.D}″`,[['C','前座高',16,21,.5,'″'],['D','後座高',14.5,20,.5,'″'],['E','座布到踏板',13.5,19,.5,'″'],['W','座寬',14,16,1,'″'],['G','背管角度',80,101,3,'°']]],
+ ['硬式背靠',c=>`寬 ${c.bw}″ × 高 ${c.bh}″`,[['bh','高度',6.5,9.5,1.5,'″'],['bw','寬度',12,16,2,'″'],['bl','下緣離座布',4,14,.5,' cm'],['bf','往前裝多少',0,6,.5,' cm'],['ba','角度微調',-6,10,1,'°']]],
+ ['輪子',c=>`重心 ${c.H}″，外傾 ${c.K}°`,[['H','重心位置（後輪軸往前）',0,5,.25,'″'],['K','後輪外傾角',0,6,2,'°'],['J','後輪間距',1,1.25,.25,'″'],['cas','小輪直徑',4,5,1,'″']]],
+ ['坐墊和身體',c=>`坐墊 ${c.nw}×${c.nd} 顆`,[['nw','坐墊寬',7,9,1,' 顆'],['nd','坐墊深',8,10,1,' 顆'],['cu','坐下後坐墊厚度',1.5,8.5,.5,' cm'],['sT','坐墊面到肩膀',46,66,.5,' cm']]]];
+const FL=GR.flatMap(g=>g[2]);
+const HINT={m:{bw:'先量背靠會托到的身體最寬處：33 cm 以內選 14″，33 至 38 cm 選 16″。16″ 裝在 15″ 座寬上幾乎貼到側板，要先試裝。',cu:'還沒量，先用估計值。'},f:{W:'臀寬 36 cm，比 14″ 多 0.4 cm。14″ 和 15″ 都試坐過再決定。',sT:'量到 51 cm，看起來偏低，先用 53 cm，等重量。',cu:'還沒量，先用估計值。'}};
+const HB={K:'報價單寫 0°，已決定改 2°。',J:'報價單沒寫，要和廠商確認。',H:'往前比較好推，也比較容易後翻。'};
+const EL={curb:[['curb','坎的高度',2,20,1,' cm'],['pitch','翹輪角度',0,20,1,'°'],['go','往前靠近',0,100,5,'%']],ramp:[['ramp','斜坡角度',3,30,1,'°']],up:[['up','上坡角度',0,20,1,'°']],door:[['door','門框淨寬',55,90,1,' cm']],table:[['under','桌板下緣高度',62,78,1,' cm'],['base','桌腳底座高度',2,18,1,' cm']]};
+const sl=(p,a)=>a.map(([k,t,lo,hi,s,u])=>`<label class="s" id="l${p}${k}" for="${p}${k}"><span>${t}</span><output id="o${p}${k}"></output><input type="range" id="${p}${k}" data-k="${k}" data-u="${u}" min="${lo}" max="${hi}" step="${s}"><small id="h${p}${k}" hidden></small></label>`).join('');
+$('ctl').innerHTML=GR.map((g,i)=>`<details${i?'':' open'}><summary>${g[0]}<span id="sum${i}"></span></summary>${sl('c',g[2])}</details>`).join('');
+const cmT=(v,u)=>u==='″'?` ${(v*IN).toFixed(1)} cm`:'';
+function say(i,v,q){const u=i.dataset.u,ch=q!==undefined&&Math.abs(q-v)>1e-6;$('o'+i.id).innerHTML=(ch?`<s>${q+u}</s> `:'')+`<b>${v+u}</b>${cmT(v,u)}`;$('l'+i.id).classList.toggle('ch',ch)}
+/* 拉寬度就轉正面、拉高度就轉側面，改變才看得到 */
+$('ctl').oninput=e=>{const k=e.target.dataset.k;st.cfg[st.who][k]=+e.target.value;
+ if(k==='sT'&&dg()){st.scene='flat';setView('s')}else if(dg()&&!fd){const v=/^(W|bw|J|K|nw)$/.test(k)?'f':'s';if(st.view!==v&&!(foc==='k'&&k[0]==='b'))setView(v)}sync()};
 $('env').oninput=e=>{st.env[e.target.dataset.k]=+e.target.value;sync()};
-const useS=()=>{if(st.scene==='diff'&&!changes(st.who).length)st.cfg[st.who]={...PRE[st.who].s[1]}};
-$('chg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p,same=fd===p&&st.scene==='diff';if(st.scene!=='diff'){st.scene='diff';envUI()}setView(/^([WKJ]|bw)$/.test(p)&&!same?'f':'s');fd=same?'':p;sync();stage.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-btns('scenes',SC,v=>{st.scene=v;useS();if(v==='hang')st.bare=false;setView(v==='flat'?'q':v==='hang'?'r':v==='j3'?'k':v==='door'?'f':'s');envUI();sync()});
-btns('who',{m:'調整男方',f:'調整女方'},v=>{st.who=v;fd='';useS();sync()});
-btns('presets',{q:'目前規格',s:'建議起點'},v=>{st.cfg[st.who]={...PRE[st.who][v][1]};fd='';sync()});
-btns('views',{...Object.fromEntries(Object.entries(VIEWS).map(([k,v])=>[k,v[0]])),in:'放大',out:'縮小'},v=>{if(v==='in')return zm(.8);if(v==='out')return zm(1.25);setView(v);sync()});
+function go(v){const was=st.scene;st.scene=v;if(v==='diff'&&!changes(st.who).length)st.cfg[st.who]={...PRE[st.who].s[1]};if(v==='hang')st.bare=false;
+ if(!(dg()&&(was==='diff'||was==='spec')))setView(v==='flat'?'q':v==='hang'?'r':v==='j3'?'k':v==='door'?'f':'s');fd='';if(dg())st.both=false;envUI();sync()}
+const TRY={curb:'過坎',ramp:'上斜坡',up:'坡上後翻',door:'過門',table:'進餐桌',hang:'雙手垂放',j3:'背靠高低'};let last='curb';
+btns('scenes',TRY,v=>{last=v;go(v)});
+btns('show',{spec:'尺寸',diff:'前後差別',flat:'人坐上去',now:''},v=>{if(v!=='now')go(v)});
+const TB={size:'尺寸',try:'情境',res:'結果',col:'配色',note:'說明'};let tab='size';
+btns('tabs',TB,v=>{setTab(v);if(v==='try'&&!TRY[st.scene])go(last);if(matchMedia('(max-width:760px)').matches){const y=$('hold').parentNode.querySelector('.top').offsetHeight;if(scrollY>y)scrollTo(0,y)}});
+function setTab(v){tab=v;for(const k in TB){const b=$('tabs-'+k),on=k===v;b.setAttribute('role','tab');b.setAttribute('aria-controls','p-'+k);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$('p-'+k).hidden=!on}}
+$('tabs').onkeydown=e=>{const a=Object.keys(TB),d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const n=a[(a.indexOf(tab)+d+a.length)%a.length];$('tabs-'+n).click();$('tabs-'+n).focus()};setTab(tab);
+btns('who',{m:'男方',f:'女方',both:'並排'},v=>{fd='';if(v==='both'){st.both=true;st.scene='flat';envUI();setView('q');st.both=true}else{st.who=v;st.both=false;if(st.scene==='diff'&&!changes(v).length)st.cfg[v]={...PRE[v].s[1]}}sync()});
+btns('presets',{q:'報價單',s:'建議尺寸'},v=>{st.cfg[st.who]={...PRE[st.who][v][1]};fd='';sync()});
+btns('views',Object.fromEntries(['s','f','q','b','c','r','k'].map(k=>[k,VIEWS[k][0]])),v=>{setView(v);sync()});
+$('zin').onclick=()=>zm(.8);$('zout').onclick=()=>zm(1.25);
 $('bare').onchange=e=>{st.bare=e.target.checked;sync()};
-$('both').onchange=e=>{st.both=e.target.checked;if(st.both&&dg()){st.scene='flat';envUI();setView('q');st.both=true}else if(foc)setView('q');sync()};
+const pick=e=>{const t=e.target.closest?.('.tag.df');if(!t||e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const p=fd===t.dataset.p?'':t.dataset.p;setView(/^([WKJ]|bw)$/.test(t.dataset.p)?'f':'s');fd=p;sync()};
+stage.addEventListener('click',pick);stage.addEventListener('keydown',pick);
 function setView(v){st.view=v;fd='';if(dg())st.both=false;foc=/^[crk]$/.test(v)?v:'';zoom=1;if(foc)st.both=false;az=VIEWS[v][1];po=VIEWS[v][2];if(st.scene!=='flat'&&(v==='s'||st.scene==='door'))st.both=false;if(st.scene==='hang'&&v==='r'){az=0;po=Math.PI/2}if(st.scene==='j3'&&v==='k'){az=-.3;po=1.45}}
 function colUI(){const c=st.col[st.who],a=document.activeElement?.id;
  $('col').innerHTML=['an','rw',c.rw==='dl'?'dl':'sp','hu'].map(k=>{const[t,n,o]=COLS[k],B=(v,l,x)=>`<button type="button" class="sw" id="q${k}${v}" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${x}${l}</button>`;
-  return `<fieldset><legend>${BODY[st.who].n}：${t}</legend>${n?`<small>${n}</small>`:''}<div class="row">${k==='rw'?Object.entries(RW).map(([v,l])=>B(v,l,'')).join(''):[...o].map(v=>B(v,CO[v][0],`<i style="background:#${CO[v][1].toString(16).padStart(6,'0')}"></i>`)).join('')}</div></fieldset>`}).join('');if(a)$(a)?.focus()}
-$('col').onclick=e=>{const b=e.target.closest('button');if(b){st.col[st.who][b.dataset.k]=b.dataset.v;sync()}};
-function envUI(){$('env').innerHTML=sl('e',EL[st.scene]);$('envbox').hidden=!EL[st.scene].length}
-const f1=x=>x.toFixed(1),dl=(a,b,u='')=>{const d=a-b;return Math.abs(d)<.05?'和目前規格相同':`比目前規格${d>0?'多':'少'} ${f1(Math.abs(d))}${u}`};
-function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k];
- for(const[x]of FL){const i=$('c'+x);i.value=c[x];say(i,c[x])}for(const[x]of EL[st.scene]){const i=$('e'+x);i.value=e[x];say(i,e[x])}
- $('both').checked=st.both;$('bare').checked=!!st.bare;press('scenes',st.scene);press('who',k);press('views',st.view);press('presets',Object.keys(PRE[k]).find(p=>JSON.stringify(PRE[k][p][1])===JSON.stringify(c))||'');
- const r=solve(k),g=r.g,q=geo(k,PRE[k].q[1]);
- const fit=g.fit<-1?`腳大約懸空 ${f1(-g.fit)} cm`:g.fit>1?`膝蓋被頂高約 ${f1(g.fit)} cm`:'腳踩穩，大腿貼著坐墊';
- const cs=n=>(1.4375+1.6875*n)*IN,fits=(n,v)=>{const cm=v*IN,t={7:[31,35],8:[35,39.5],9:[39.5,44],10:[44,48.5]}[n];return cm<t[0]?1:cm>=t[1]?-1:0},fw=fits(c.nw,c.W),fd=fits(c.nd,b.D);
- const bd=band(k,c),sg=(x,p,n)=>(x>=0?p:n)+' '+f1(Math.abs(x)),ie=idealE(k,c),gap=c.bf+b.bp-b.D*IN,side=c.W*IN-b.hip,elV=bd.elb[0]>=100&&bd.elb[1]<=120?'整段都在參考範圍內':bd.elb[1]<100||bd.elb[0]>120?'整段都在參考範圍外':'有一部分超出參考範圍，留給後座高微調';
- const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${c.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${ie}″ 最貼合。算進誤差是 ${f1(ie-(bd.fit[1]-bd.fit[0])/2/IN)} 至 ${f1(ie+(bd.fit[1]-bd.fit[0])/2/IN)}″，踏板要能上下調`],['膝窩到座布前緣',`約 ${f1(gap)} cm`,`算進誤差約 ${f1(gap-2.1)} 至 ${f1(gap+2.1)} cm。`+'一般留 2.5 至 5 cm。背靠往前裝 1 cm，這裡就多空 1 cm'],['背靠上緣',`離座布 ${f1(g.bTop)} cm`,`比估計的骨盆後上緣高 ${f1(g.bTop-g.psis)} cm，比肩胛骨下緣低 ${f1(g.scap-g.bTop)} cm。骨盆要托得住，又不能頂到肩胛骨`],['背靠寬度',`${c.bw}″，座寬 ${c.W}″`,(c.W<c.bw?`原廠建議 ${c.bw}″ 配 ${c.bw} 至 ${c.bw+2}″ 的背管，這組不在範圍內，要先試裝`:c.W>c.bw+2?'背管太寬，五金可能不夠長':'在原廠建議的背管寬度範圍內')+`。背靠和側板每邊${g.jside<.5?'幾乎沒有空隙，可能會碰到':'約剩 '+f1(g.jside)+' cm'}`],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(c.W*IN)} cm`,b.hip>c.W*IN?`臀部比座寬多 ${f1(b.hip-c.W*IN)} cm，側板可能壓到大腿外側，要實際試坐。算進誤差是${sg(-side-1,'多','剩')} 至多 ${f1(1-side)} cm`:`左右共剩 ${f1(side)} cm，算進誤差是${sg(side-1,'剩','不足')} 至剩 ${f1(side+1)} cm`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°',`算進誤差約 ${bd.elb[0].toFixed(0)} 至 ${bd.elb[1].toFixed(0)}°，${elV}。參考範圍 100 至 120°，太小代表坐太低，太大代表坐太高`],['垂手時指尖對輪軸',finT(g),`算進誤差，高低約${sg(bd.fy[0],'高','低')} 至${sg(bd.fy[1],'高','低')} cm。以輪軸中心為準，常見的參考是指尖剛好垂到輪軸附近`],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
- $('res').innerHTML=rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}<small>${x[2]}</small></dd></div>`).join('');
- const ch=changes(k),ft=x=>x.fit<-1?'懸空 '+f1(-x.fit)+' cm':x.fit>1?'膝蓋被頂高 '+f1(x.fit)+' cm':'踩穩';
- if(fd&&!ch.some(x=>x.p===fd))fd='';
- $('spec').hidden=st.scene!=='spec';$('diffbox').hidden=st.scene==='spec';specUI(k,c,g,q);
- $('leg').hidden=st.scene!=='diff';$('dh').textContent=ch.length?`${b.n}要調整的 ${ch.length} 項`:`${b.n}：和報價單相同`;
- const af=document.activeElement?.id;$('chg').innerHTML=ch.map((x,i)=>`<li><button type="button" data-p="${x.p}" id="g${x.p}" aria-pressed="${fd===x.p}">${i+1}. ${x.name}<b><s>${x.a}</s> → <em>${x.b}</em></b><span>${x.way}，差 ${x.amt}</span></button></li>`).join('');
- if(af?.[0]==='g')$(af)?.focus({preventScroll:true});
- const ef=[['踏板離地',f1(q.clear)+' cm',f1(g.clear)+' cm'],['腳和膝蓋',ft(q),ft(g)],['手肘',q.elb.toFixed(0)+'°',g.elb.toFixed(0)+'°'],['背靠上緣',f1(q.bTop)+' cm',f1(g.bTop)+' cm'],['坐直時後傾極限',f1(q.tip)+'°',f1(g.tip)+'°'],['總寬',f1(q.wide)+' cm',f1(g.wide)+' cm']].filter(x=>x[1]!==x[2]);
- $('eff').textContent=ch.length?(ef.length?'調整後的影響：'+ef.map(x=>x[0]+' '+x[1]+' → '+x[2]).join('；')+'。':''):'按「建議起點」就會列出建議調整的項目。';$('todo').textContent=TODO[k];
- let t,bad=false;
- if(st.scene==='diff')t=ch.length?`${b.n}：藍線是報價單，橘線是調整後。點下面的項目可以放大看。`:`${b.n}：目前和報價單相同，沒有差別可以比。`;
- if(st.scene==='spec')t=`${b.n}：橘框是和報價單不同的尺寸，灰框相同。按「正前方」看寬度。`;
- if(st.scene==='flat')t=`${b.n}：踏板離地 ${f1(g.clear)} cm，${fit}。`;
- if(st.scene==='hang')t=`${b.n}：雙手自然垂下，指尖和後輪軸心相比，${finT(g)}。`;
- if(st.scene==='j3')t=`${b.n}：J3 PA ${c.bw}″ 寬、${c.bh}″ 高，上緣離座布 ${f1(g.bTop)} cm，比骨盆後上緣高 ${f1(g.bTop-g.psis)} cm。`;
- if(st.scene==='curb'){bad=r.hit==='踏板';t=bad?`${b.n}：踏板先撞到 ${e.curb} cm 的坎，要先翹輪約 ${r.need}° 踏板才過得去。`:r.plateOk?`${b.n}：踏板高過這個坎，只要在小輪碰到之前翹起來就好。`:`${b.n}：再往前，踏板會先撞到坎。`}
- if(st.scene==='ramp'){bad=!!r.hit;t=bad?`${b.n}：${e.ramp}° 的坡，踏板會先頂到坡面。`:`${b.n}：${e.ramp}° 的坡，踏板過得去。`}
- if(st.scene==='up'){bad=!!r.hit;t=bad?`${b.n}：${e.up}° 的坡，坐直不動會往後翻。`:`${b.n}：${e.up}° 的坡，坐直時離後翻還有約 ${f1(g.tip-e.up)}°。用力推輪會吃掉一部分。`}
- if(st.scene==='door'){bad=r.hit==='門框';t=bad?`${b.n}：總寬約 ${f1(g.wide)} cm，過不了 ${e.door} cm 的門。`:`${b.n}：總寬約 ${f1(g.wide)} cm，每邊剩 ${f1(r.side)} cm${r.hit?'，手推著過會夾到':'，手推著也過得去'}。`}
- if(st.scene==='table'){bad=r.hit==='膝蓋'||r.hit==='踏板';t=`${b.n}：身體離桌邊約 ${r.gap.toFixed(0)} cm，最先碰到的是${r.hit}。`}
+  return `<fieldset><legend>${t}</legend>${n?`<small>${n}</small>`:''}<div class="row">${k==='rw'?Object.entries(RW).map(([v,l])=>B(v,l,'')).join(''):[...o].map(v=>B(v,CO[v][0],`<i style="background:#${CO[v][1].toString(16).padStart(6,'0')}"></i>`)).join('')}</div></fieldset>`}).join('')+'<p class="fix">車架固定鈦原色緞面。背靠、側板、手推圈、輪胎和座布沒有顏色可選。</p>';if(a?.[0]==='q')$(a)?.focus()}
+$('col').onclick=e=>{const b=e.target.closest('button');if(b){st.col[st.who][b.dataset.k]=b.dataset.v;if(dg()){st.scene='flat';setView('q')}sync()}};
+function envUI(){$('env').innerHTML=sl('e',EL[st.scene]||[])}
+function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k],Q=PRE[k].q[1];
+ for(const[x]of FL){const i=$('c'+x);i.value=c[x];say(i,c[x],Q[x]);const h=HINT[k][x]||HB[x]||'';$('hc'+x).textContent=h;$('hc'+x).hidden=!h}
+ GR.forEach((g,i)=>{const n=g[2].filter(x=>Math.abs(Q[x[0]]-c[x[0]])>1e-6).length;$('sum'+i).textContent=g[1](c)+(n?`，改 ${n} 項`:'')});
+ for(const[x]of EL[st.scene]||[]){const i=$('e'+x);i.value=e[x];say(i,e[x])}
+ $('fix').textContent=`不能調的：座深 ${b.D}″、踏板寬 ${b.FW}″、前管 85°、背管高 11″、後輪 ${c.wh}″。`;
+ $('show-now').textContent=TRY[st.scene]||'';$('show-now').hidden=!TRY[st.scene];
+ $('bare').checked=!!st.bare;press('scenes',st.scene);press('show',TRY[st.scene]?'now':st.scene);press('who',st.both?'both':k);press('views',st.view);press('presets',Object.keys(PRE[k]).find(p=>JSON.stringify(PRE[k][p][1])===JSON.stringify(c))||'');
+ const r=solve(k),g=r.g,q=geo(k,Q),bd=band(k,c),ie=idealE(k,c),gap=c.bf+b.bp-b.D*IN,side=c.W*IN-b.hip;
+ const ft=x=>x.fit<-1?'懸空 '+f1(-x.fit)+' cm':x.fit>1?'頂高 '+f1(x.fit)+' cm':'踩穩',fs=x=>x.fit<-1?'懸空':x.fit>1?'頂高':'踩穩';
+ const el=g.elb<99.5?'偏低':g.elb>120.5?'偏高':'';
+ const old=(a,z)=>a===z?'和報價單相同':'報價單 '+a,rd=[['手肘',g.elb.toFixed(0),'°',q.elb.toFixed(0)+'°',el],['踏板離地',f1(g.clear),' cm',f1(q.clear)+' cm',''],['腳',fs(g),'',fs(q),fs(g)==='踩穩'?'':'x'],['總寬',f1(g.wide),' cm',f1(q.wide)+' cm',''],['後翻極限',f1(g.tip),'°',f1(q.tip)+'°','']];
+ $('read').innerHTML=rd.map(x=>`<div${x[4]?' class="no"':''}><dt>${x[0]}${x[4].length>1?'<i>'+x[4]+'</i>':''}</dt><dd>${x[1]}<small>${x[2]}</small></dd><span>${old(x[3],(x[1]+x[2]))}</span></div>`).join('');
+ const cs=n=>(1.4375+1.6875*n)*IN,fits=(n,v)=>{const cm=v*IN,t={7:[31,35],8:[35,39.5],9:[39.5,44],10:[44,48.5]}[n];return cm<t[0]?1:cm>=t[1]?-1:0},fw=fits(c.nw,c.W),fe=fits(c.nd,b.D);
+ const bwBad=c.W<c.bw||c.W>c.bw+2,R=[['坐得合不合'],
+  ['手肘角度',g.elb.toFixed(0)+'°',`手放在推圈最高點時。參考 100 至 120°，含誤差 ${bd.elb[0].toFixed(0)} 至 ${bd.elb[1].toFixed(0)}°，用後座高微調。`,el],
+  ['腳和踏板',ft(g),`座布到踏板約 ${ie}″ 最貼合，含誤差 ${f1(ie-(bd.fit[1]-bd.fit[0])/2/IN)} 至 ${f1(ie+(bd.fit[1]-bd.fit[0])/2/IN)}″。`,fs(g)==='踩穩'?'':'要調'],
+  ['膝窩後面的空隙',f1(gap)+' cm',`一般留 2.5 至 5 cm，含誤差 ${f1(gap-2.1)} 至 ${f1(gap+2.1)} cm。背靠往前裝，這裡就變大。`,gap>5?'偏大':gap<2.5?'偏小':''],
+  ['座寬和臀寬',side>=0?`剩 ${f1(side)} cm`:`少 ${f1(-side)} cm`,`座寬 ${f1(c.W*IN)} cm，臀寬 ${b.hip} cm。量測誤差約 ±1 cm。`,side<0?'要試坐':''],
+  ['背靠上緣',f1(g.bTop)+' cm',`從座布量。比骨盆後上緣高 ${f1(g.bTop-g.psis)} cm，比肩胛骨下緣低 ${f1(g.scap-g.bTop)} cm。`,g.bTop<g.psis?'太低':g.bTop>g.scap?'太高':''],
+  ['背靠寬度',c.bw+'″',`原廠配 ${c.bw} 至 ${c.bw+2}″ 的背管，${g.jside<.5?'現在幾乎貼到側板':'離側板每邊約 '+f1(g.jside)+' cm'}。`,bwBad||g.jside<.5?'要試裝':''],
+  ['坐墊',`${c.nw}×${c.nd} 顆`,`約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm。照 ROHO 尺寸表，寬度${['偏窄','剛好','偏寬'][fw+1]}、深度${['偏短','剛好','偏長'][fe+1]}。`,fw||fe?'不合':''],
+  ['座面斜度',f1(g.th/DEG)+'°',`前面比後面高 ${f1((c.C-c.D)*IN)} cm，座面和背靠夾 ${f1(g.sba)}°。`,''],
+  ['推行和過障礙'],
+  ['踏板離地',f1(g.clear)+' cm',`報價單是 ${f1(q.clear)} cm。`,''],
+  ['踏板過得去的坡',f1(g.rampMax)+'°','再陡，踏板會先頂到坡面。',''],
+  ['後翻極限',f1(g.tip)+'°','坐直不動時估的。上坡身體往前傾會比較穩。',''],
+  ['總寬','約 '+f1(g.wide)+' cm','過門時，每邊再留 4 至 5 cm 給手。',''],
+  ['膝蓋頂高度',f1(g.kneeTop)+' cm','桌板下緣要比這個高。',''],
+  ['垂手時的指尖',finT(g),`和後輪軸心比。含誤差，${sg(bd.fy[0],'高','低')} 至${sg(bd.fy[1],'高','低')} cm。剛好垂到軸心附近最理想。`,'']];
+ $('res').innerHTML=R.map(x=>x.length<2?`<h2>${x[0]}</h2>`:`<div${x[3]?' class="no"':''}><span>${x[0]}${x[3]?`<i>${x[3]}</i>`:''}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
+ if(fd&&!changes(k).some(x=>x.p===fd))fd='';
+ $('leg').hidden=!dg();$('leg').classList.toggle('up',st.view==='f');$('leg').innerHTML=st.scene==='diff'?(changes(k).length?'<span><i style="background:#2f7de1"></i>報價單</span><span><i style="background:#e8590c"></i>現在</span>':'<span>和報價單一樣，沒有差別</span>'):'<span><i style="background:#e8590c"></i>和報價單不同</span>';
+ $('tip').hidden=!st.both&&(st.scene!=='diff'||!changes(k).length);$('tip').textContent=st.both?`現在調的是${b.n}，要換人就點上面的名字。`:fd?'再點一次標籤，回到全部。':'點圖上的標籤，可以放大看那一項。';
+ let t='',bad=false;
+ if(st.scene==='hang')t=`手自然垂下，指尖在後輪軸心的${finT(g)}。`;
+ if(st.scene==='j3')t=`背靠上緣離座布 ${f1(g.bTop)} cm，比骨盆後上緣高 ${f1(g.bTop-g.psis)} cm。`;
+ if(st.scene==='curb'){bad=r.hit==='踏板';t=bad?`踏板先撞到 ${e.curb} cm 的坎，要翹輪約 ${r.need}° 才過得去。`:r.plateOk?'踏板過得去，小輪碰到之前翹起來就好。':'再往前，踏板會先撞到坎。'}
+ if(st.scene==='ramp'){bad=!!r.hit;t=bad?`${e.ramp}° 的坡，踏板會先頂到坡面。`:`${e.ramp}° 的坡，踏板過得去。`}
+ if(st.scene==='up'){bad=!!r.hit;t=bad?`${e.up}° 的坡，坐直不動會往後翻。`:`${e.up}° 的坡，坐直時離後翻還有約 ${f1(g.tip-e.up)}°，用力推會再少一點。`}
+ if(st.scene==='door'){bad=r.hit==='門框';t=bad?`總寬約 ${f1(g.wide)} cm，過不了 ${e.door} cm 的門。`:`每邊剩 ${f1(r.side)} cm，${r.hit?'手推著過會夾到':'手推著也過得去'}。`}
+ if(st.scene==='table'){bad=r.hit==='膝蓋'||r.hit==='踏板';t=`身體離桌邊約 ${r.gap.toFixed(0)} cm，最先碰到的是${r.hit}。`}
  $('verdict').textContent=t;$('verdict').className='verdict'+(bad?' bad':'');build()}
 const boot=d=>{if(d&&d.cfg){Object.assign(st,d);for(const k of['m','f'])st.cfg[k]={...PRE[k].q[1],...st.cfg[k],wh:24};st.col={m:{...COL0.m,...d.col?.m},f:{...COL0.f,...d.col?.f}};st.env={curb:10,pitch:0,go:100,ramp:12,under:74,base:9,door:70,up:8,...st.env};if(VIEWS[st.view]){foc=/^[crk]$/.test(st.view)?st.view:'';az=VIEWS[st.view][1];po=VIEWS[st.view][2]}}if(new URLSearchParams(location.search).get('who')==='f'){st.who='f';st.both=false}envUI();sync()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>JSON.parse(JSON.stringify(st)));
 hot?.ready?hot.ready(boot):boot(hot?.data);
-const ro=new ResizeObserver(draw);ro.observe(stage);
+const ro=new ResizeObserver(draw);ro.observe(stage);const hh=()=>document.documentElement.style.setProperty('--hh',$('hold').offsetHeight+'px'),rh=new ResizeObserver(hh);rh.observe($('hold'));
 window.__sim={geo,band,solve,st,PRE,sync};
 }
 </script></body></html>
