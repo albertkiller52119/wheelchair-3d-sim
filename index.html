@@ -62,6 +62,7 @@ fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fiel
 <li>尺寸的量法依 TiLite ZR／ZRA 2026 年 3 月訂購單：前、後座高從地面量到座管上緣；座布前緣到踏板的距離不含坐墊；背角是背管對地面的角度。</li>
 <li>「目前規格」是報價單加上後來的決定：外傾角 2°、無推把、無拇指止滑條、特製側板，後輪固定 24″。後輪間距還沒確認，先用 1″。「小腿長」（男方 17″、女方 13.5″）先當成座布前緣到踏板的距離，這點也還要確認。</li>
 <li>坐墊是 ROHO：男方高 8.5 cm、女方高 5 cm，現在都是 8×9 顆。坐下後會被壓扁，厚度還沒量，先用 5.5 和 3.5 cm，量到後可以拉滑桿改。顆數對照 ROHO 尺寸表。</li>
+<li>硬式背靠是 JAY J3 PA（後背淺包型）：寬、高和 2.2″ 的兩側包覆照原廠訂購指南。厚度、邊角和五金外形是示意。下緣高度、貼合面離背管 2.5 cm、骨盆後上緣和肩胛骨下緣的位置都是估計，要在試裝時量。</li>
 <li>配色選項照 TiLite 2026 年 3 月訂購單列出，車架固定為鈦原色緞面。螢幕色是示意，實際的橘、紅、金請看實體色樣。J3 背靠、碳纖側板、Natural-Fit LT 手推圈、輪胎和座布在訂購單上沒有顏色可選，所以維持原色。</li>
 <li>結果裡的「算進誤差」是把量測可能的誤差一起算：肩膀高度 ±2 cm（女方抓少 2 至多 3 cm），臀部到膝窩 ±1.5 cm，其他身體尺寸和坐墊厚度 ±1 cm。這些誤差大小是經驗估計，不是實測。</li>
 <li>「雙手垂放」假設坐直、手臂放鬆，中指指尖落在肩膀正下方。手臂長度依肩膀到指尖和臂展換算，肩膀高度或手臂長差幾公分，指尖位置就會差幾公分。</li>
@@ -73,17 +74,17 @@ fieldset{border:0;margin:0 0 4px;padding:0}legend{font-weight:500;padding:0}fiel
 const $=i=>document.getElementById(i),IN=2.54,DEG=Math.PI/180,T=THREE;
 const V=(x,y,z=0)=>new T.Vector3(x,y,z);
 const BODY={
- m:{n:'男方',H:175,D:17,FW:11,thigh:39,shank:41,ua:28.8,fa:34.8,hip:37.5,bp:45,sT:61,hl:18.4,sh:18,shell:7,cm:.167,shirt:0x2f5d8a,pants:0x33373d,hair:0x1d1a18,g:1},
- f:{n:'女方',H:158,D:16,FW:10,thigh:39.3,shank:37.6,ua:27,fa:29.6,hip:36,bp:44.5,sT:51,hl:16.2,sh:14.5,shell:4.5,cm:.234,shirt:0xb5475a,pants:0x4a4f63,hair:0x2a1c17,g:.87}};
+ m:{n:'男方',H:175,D:17,FW:11,thigh:39,shank:41,ua:28.8,fa:34.8,hip:37.5,bp:45,ps:16,si:17,sT:61,hl:18.4,sh:18,shell:7,cm:.167,shirt:0x2f5d8a,pants:0x33373d,hair:0x1d1a18,g:1},
+ f:{n:'女方',H:158,D:16,FW:10,thigh:39.3,shank:37.6,ua:27,fa:29.6,hip:36,bp:44.5,ps:14.5,si:15,sT:51,hl:16.2,sh:14.5,shell:4.5,cm:.234,shirt:0xb5475a,pants:0x4a4f63,hair:0x2a1c17,g:.87}};
 const PRE={
- m:{q:['目前規格',{C:20.5,D:18,E:17,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61}],s:['建議起點',{C:20.5,D:18,E:15,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61}]},
- f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:51}],s:['建議起點',{C:18.5,D:17,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:51}]}};
+ m:{q:['目前規格',{C:20.5,D:18,E:17,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:6.5,bl:7.5,bf:2.5,ba:0}],s:['建議起點',{C:20,D:17.5,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:8,bl:7.5,bf:2.5,ba:0}]},
+ f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:51,bw:14,bh:6.5,bl:6,bf:2.5,ba:0}],s:['建議起點',{C:18.5,D:17,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:51,bw:14,bh:8,bl:6,bf:2.5,ba:0}]}};
 /* 配色：選項照訂購單 */
 const CO={k:['黑',0x1c1d1f],o:['橘',0xf26a12],r:['紅',0xc4161c],b:['藍',0x1f5fc4],w:['白',0xf4f4f2],p:['粉紅',0xf0569a],v:['紫',0x6a35a8],g:['綠',0x2f9e3f],y:['金',0xc99a2e],s:['銀',0xc9ccce]};
 const COLS={an:['前叉、前輪座、前輪蓋','陽極套組。選黑色以外的顏色要加價','kygvobr'],rw:['後輪款式','LX 可選輻條色；Design Lab LX 的輻條只有黑色，改選輪轂和輪框的顏色，價格較高',''],sp:['後輪輻條','','krbwopvg'],dl:['後輪輪轂和輪框','','ygbrvo'],hu:['前輪輪框','LiteSpeed-7 鋁合金前輪只有這兩色','ks']};
 const RW={lx:'Spinergy LX',dl:'Design Lab LX'},COL0={m:{an:'o',rw:'lx',sp:'o',dl:'o',hu:'k'},f:{an:'k',rw:'lx',sp:'w',dl:'v',hu:'k'}};
 const st={col:JSON.parse(JSON.stringify(COL0)),who:'m',both:false,scene:'diff',view:'s',cfg:{m:{...PRE.m.s[1]},f:{...PRE.f.s[1]}},env:{door:70,up:8,curb:10,pitch:0,go:100,ramp:12,under:74,base:9}};
-const SC={diff:'前後比較',flat:'平地',hang:'雙手垂放',curb:'遇到坎',ramp:'斜坡底',up:'上坡後傾',door:'過門',table:'餐桌'};
+const SC={diff:'前後比較',flat:'平地',hang:'雙手垂放',j3:'硬式背靠',curb:'遇到坎',ramp:'斜坡底',up:'上坡後傾',door:'過門',table:'餐桌'};
 
 /* ---------- 側面幾何，單位公分，x 向前，原點在背管底的地面 ---------- */
 function geo(k,c){
@@ -95,8 +96,8 @@ function geo(k,c){
  g.T=[g.B[0]+d[0]*t,g.B[1]+d[1]*t];
  g.PF=[g.T[0]+13,g.T[1]-1.2];g.clear=g.PF[1];
  g.ax=[c.H*IN,R];g.R=R;g.cr=c.cas*IN/2;g.cx=g.T[0]-16;
- const lean=(c.G-90)*DEG+3*DEG;g.back=[-Math.sin((c.G-90)*DEG),Math.cos((c.G-90)*DEG)];
- const tr=g.tr=c.sT-7*b.g-2.5,off=c.cu+7*b.g,hx=13*b.g+1;
+ const lean=(c.G-90+c.ba)*DEG+3*DEG;g.back=[-Math.sin((c.G-90)*DEG),Math.cos((c.G-90)*DEG)];
+ const tr=g.tr=c.sT-7*b.g-2.5,off=c.cu+7*b.g,hx=13*b.g+c.bf;
  g.hip=[hx*u[0]+n[0]*off,rh+hx*u[1]+n[1]*off];
  const K0=[g.hip[0]+b.thigh*u[0],g.hip[1]+b.thigh*u[1]];
  const A=[g.T[0]+4,g.T[1]+9.5];
@@ -106,6 +107,7 @@ function geo(k,c){
   g.K=[g.hip[0]+a*ex/L-h*ey/L,g.hip[1]+a*ey/L+h*ex/L];g.A=A;g.fit=g.K[1]-K0[1]}
  g.kneeTop=g.K[1]+7*b.g;g.S=[g.hip[0]-tr*Math.sin(lean),g.hip[1]+tr*Math.cos(lean)];g.lean=lean;
  g.toe=g.A[0]-6+27*b.g;g.belly=g.hip[0]+12*b.g;
+ g.bTop=c.bl+c.bh*IN;g.psis=c.cu+b.ps;g.scap=c.cu+c.sT-b.si;g.jside=c.W*IN/2+1.1-c.bw*IN/2;
  g.ca=ca;g.sc=R/30;const rr=26.3*g.sc;
  g.axz=c.W*IN/2+c.J*IN+1.2+(rh+2-R)*Math.sin(ca);g.wide=2*Math.max(g.axz+rr*Math.sin(ca)+4.9,g.axz+R*Math.sin(ca)+1.2);
  g.rimZ=g.axz-rr*Math.sin(ca)+4;g.hand=[g.ax[0],R+rr+.7,g.rimZ];
@@ -115,11 +117,11 @@ function geo(k,c){
  g.elb=Math.acos(Math.max(-1,Math.min(1,(b.ua**2+b.fa**2-q*q)/(2*b.ua*b.fa))))/DEG;
  /* 雙手垂放：指尖在肩膀正下方，手稍微張開讓過後輪 */
  {const L=b.ua+b.fa*.77+b.hl,z=Math.max(b.sh+2,g.wide/2+2.5),dz=z-b.sh;g.fz=z;g.fin=[g.S[0],g.S[1]-1-Math.sqrt(L*L-dz*dz)];g.fx=g.fin[0]-g.ax[0];g.fy=g.fin[1]-g.ax[1]}
- g.sba=c.G-th/DEG;g.rampMax=Math.atan2(g.clear,g.PF[0]-g.cx)/DEG;
+ g.sba=c.G+c.ba-th/DEG;g.rampMax=Math.atan2(g.clear,g.PF[0]-g.cx)/DEG;
  return g}
 const rot=(g,p,a)=>{const x=p[0]-g.ax[0],y=p[1]-g.ax[1];return[g.ax[0]+x*Math.cos(a)-y*Math.sin(a),g.ax[1]+x*Math.sin(a)+y*Math.cos(a)]};
 /* 量測誤差：[少多少, 多多少] cm。逐項改動後以平方和開根號合併 */
-const TOL={thigh:[1.5,1.5],shank:[1,1],ua:[1,1],fa:[1,1],hl:[1,1],sT:[2,2],cu:[1,1]};
+const TOL={thigh:[1.5,1.5],shank:[1,1],ua:[1,1],fa:[1,1],hl:[1,1],sT:[2,2],cu:[1,1],bf:[1.5,1.5]};
 function band(k,c){const b=BODY[k],g0=geo(k,c),out={},T2={...TOL,sT:k==='f'?[2,3]:TOL.sT};
  for(const m of['elb','fx','fy','fit','kneeTop'])out[m]=[0,0];
  for(const p in T2)[-1,1].forEach((d,i)=>{const v=d*T2[p][i];let g;if(p in c)g=geo(k,{...c,[p]:c[p]+v});else{const o=b[p];b[p]=o+v;g=geo(k,c);b[p]=o}
@@ -144,9 +146,9 @@ function solve(k){const g=geo(k,st.cfg[k]),e=st.env,r={g,a:0};
  return r}
 
 /* 前後比較：和報價單規格相差的尺寸 */
-const DN={W:['座寬','加寬','縮窄'],C:['前座高','升高','降低'],D:['後座高','升高','降低'],E:['座布前緣到踏板','加長，踏板往下移','縮短，踏板往上移'],G:['背管角度','往後倒','往前立'],H:['重心位置','往前移，推起來較輕、較容易後翻','往後移，較不容易後翻、推起來稍重'],K:['外傾角','增加','減少'],J:['後輪間距','增加','減少'],cas:['小輪直徑','加大','縮小'],nw:['坐墊寬度顆數','增加','減少'],nd:['坐墊深度顆數','增加','減少']};
-const TODO={m:'還沒套用、要和廠商確認：J3 背靠寬度可能從 14″ 改 16″，要先試坐。座寬 15″ 比臀寬 37.5 cm 多 0.6 cm，先維持。',f:'還沒套用、要和廠商確認：臀寬 36 cm 比座寬 14″ 多 0.4 cm，還在量測誤差內。先維持 14″，和 15″ 試坐比較後再決定。想看差別，可以拉下面的「座寬」滑桿。'};
-function changes(k){const q=PRE[k].q[1],c=st.cfg[k];return Object.keys(DN).filter(p=>Math.abs(q[p]-c[p])>1e-6).map(p=>{const d=c[p]-q[p],a=/^[GK]$/.test(p),n=/^n/.test(p),u=a?'°':n?' 顆':'″',v=Math.abs(d);
+const DN={W:['座寬','加寬','縮窄'],C:['前座高','升高','降低'],D:['後座高','升高','降低'],E:['座布前緣到踏板','加長，踏板往下移','縮短，踏板往上移'],G:['背管角度','往後倒','往前立'],H:['重心位置','往前移，推起來較輕、較容易後翻','往後移，較不容易後翻、推起來稍重'],K:['外傾角','增加','減少'],J:['後輪間距','增加','減少'],cas:['小輪直徑','加大','縮小'],nw:['坐墊寬度顆數','增加','減少'],nd:['坐墊深度顆數','增加','減少'],bw:['背靠寬度','加寬','縮窄'],bh:['背靠高度','加高，多托住一點腰','降低'],bl:['背靠下緣高度','往上裝','往下裝'],bf:['背靠前後位置','往前裝','往後裝'],ba:['背靠角度微調','往後倒','往前立']};
+const TODO={m:'還沒套用、要試裝才能決定：背靠寬度 14″ 或 16″。16″ 試坐比較舒服，但原廠建議配 16 至 18″ 的背管，而且在 15″ 座寬上幾乎貼到側板。可以拉下面的「背靠寬度」看差別。座寬 15″ 比臀寬 37.5 cm 多 0.6 cm，先維持。',f:'還沒套用、要試坐才能決定：臀寬 36 cm 比座寬 14″ 多 0.4 cm，還在量測誤差內。先維持 14″，和 15″ 比較後再決定，可以拉下面的「座寬」看差別。'};
+function changes(k){const q=PRE[k].q[1],c=st.cfg[k];return Object.keys(DN).filter(p=>Math.abs(q[p]-c[p])>1e-6).map(p=>{const d=c[p]-q[p],a=/^(G|K|ba|bl|bf)$/.test(p),n=/^n/.test(p),u=/^b[lf]$/.test(p)?' cm':a?'°':n?' 顆':'″',v=Math.abs(d);
  return{p,name:DN[p][0],a:q[p]+u,b:c[p]+u,way:DN[p][d>0?1:2],amt:a||n?v+u:v+'″（'+(v*IN).toFixed(1)+' cm）',cm:a||n?v+u:(v*IN).toFixed(1)+' cm'}})}
 let fd='';
 
@@ -198,10 +200,22 @@ function chair(o,k,c,g){const b=BODY[k],hw=c.W*IN/2-1.3,fw=b.FW*IN/2+1.3,p3=(p,z
    /* ROHO 氣囊坐墊，依顆數排列 */
   const im=new T.InstancedMesh(new T.SphereGeometry(1,12,8),blk,c.nw*c.nd),mx=new T.Matrix4(),qn=new T.Quaternion().setFromAxisAngle(V(0,0,1),g.th),pit=4.29;let i=0;
   for(let a=0;a<c.nd;a++)for(let z=0;z<c.nw;z++){const l=3.8+a*pit,ht=c.cu/2+.5;mx.compose(V(l*Math.cos(g.th)-Math.sin(g.th)*ht,g.P[1]+l*Math.sin(g.th)+Math.cos(g.th)*ht,(z-(c.nw-1)/2)*pit),qn,V(2.35,c.cu/2+.6,2.35));im.setMatrixAt(i++,mx)}im.castShadow=true;o.add(im);
-/* J3 背靠 6.5 吋 */
- const r=24,ang=2*Math.asin(17/r),bk=add(o,new T.CylinderGeometry(r,r,16.5,28,1,true,-Math.PI/2-ang/2,ang),carb.clone()),mid=b.shell+8.2;
- bk.material.opacity=1;bk.material.transparent=false;bk.position.set(g.back[0]*mid+r-2.5,g.P[1]+g.back[1]*mid,0);bk.rotation.z=Math.atan2(-g.back[0],g.back[1]);
+j3(o,c,g);
 }
+/* J3 PA 背靠：寬、高照原廠規格，兩側往前包 2.2 吋；厚度、圓角和五金外形是示意 */
+const foam=M(0x53575d,{roughness:.95,side:T.DoubleSide}),shl=M(0x222427,{roughness:.4,metalness:.25,side:T.DoubleSide}),trim=M(0x8d9298,{roughness:.8});
+function j3(o,c,g){const H=c.bh*IN,hw=c.bw*IN/2,q=new T.Group(),nu=28,nv=16;q.position.set(...g.P,0);q.rotation.z=Math.atan2(-g.back[0],g.back[1]);o.add(q);
+ const w=new T.Group();w.position.set(c.bf,c.bl+H/2,0);w.rotation.z=c.ba*DEG;q.add(w);
+ const pt=(u,v,d)=>{const e=Math.pow(Math.abs(u),5);return V(5.6*Math.pow(Math.abs(u),2.2)-d,v*H/2*(1-.3*e),u*hw)};
+ const face=(d,m,bulge)=>{const p=[],ix=[];for(let a=0;a<=nu;a++)for(let b=0;b<=nv;b++){const u=a/nu*2-1,v=b/nv*2-1,t=pt(u,v,d-bulge*(1-Math.pow(u,6))*(1-Math.pow(v,6)));p.push(t.x,t.y,t.z);if(a&&b){const n=nv+1,i=a*n+b;ix.push(i-n-1,i-n,i,i-n-1,i,i-1)}}
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(ix);G.computeVertexNormals();return add(w,G,m)};
+ const rim=[];for(let a=0;a<=nu;a++)rim.push([a/nu*2-1,1]);for(let b=1;b<=nv;b++)rim.push([1,1-b/nv*2]);for(let a=1;a<=nu;a++)rim.push([1-a/nu*2,-1]);for(let b=1;b<nv;b++)rim.push([-1,b/nv*2-1]);
+ face(1.2,foam,1.2);face(3.4,shl,0);
+ {const p=[],ix=[],n=rim.length;rim.forEach(([u,v],i)=>{const a=pt(u,v,1.2),b=pt(u,v,3.4),k=(i+1)%n;p.push(a.x,a.y,a.z,b.x,b.y,b.z);ix.push(i*2,k*2,i*2+1,k*2,k*2+1,i*2+1)});const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(ix);G.computeVertexNormals();add(w,G,foam)}
+ add(w,new T.TubeGeometry(new T.CatmullRomCurve3(rim.map(([u,v])=>pt(u,v,1.2)),true),160,.32,8,true),trim);
+ const cz=c.W*IN/2-1.3,pz=Math.min(cz-3.5,hw*.68),hy=c.bl+H*.55;
+ for(const s of[-1,1]){add(q,new T.CylinderGeometry(2.1,2.1,4.4,24),blk,V(0,hy,cz*s));const a=V(0,hy,cz*s),b=w.localToWorld?pt(pz*s/hw,.1,4).add(w.position):a;rod(q,a,V(-2.6,hy,(cz-1)*s),.9,.9,steel);rod(q,V(-2.6,hy,(cz-1)*s),V(b.x-.6,hy,pz*s),.9,.9,steel);
+  add(w,new T.BoxGeometry(.9,H*.5,3.4),steel,pt(pz*s/hw,0,3.9));rod(q,V(-2.2,hy+1.2,(cz-.5)*s),V(-5,hy-3.5,(cz-1)*s),.5,.5,steel)}}
 function person(o,k,g){const b=BODY[k],s=b.g,sh=M(b.shirt),pa=M(b.pants),ha=M(b.hair,{roughness:.9});
  const tor=new T.Group();tor.position.set(g.hip[0],g.hip[1],0);tor.rotation.z=g.lean;o.add(tor);
  const L=g.tr,f=k==='f',pr=[[0,-6*s],[9,-5],[11,0],[10.2,L*.2],[f?8.8:9.8,L*.38],[f?9.6:10.8,L*.62],[10.6,L*.82],[8,L*.98],[4.5,L*1.06],[0,L*1.08]].map(p=>new T.Vector2(p[0]*s,p[1]));
@@ -246,17 +260,19 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=chang
   if(has('C')&&(!fd||fd==='C'))each((G,C,m,i,o)=>{const x=g.F[0]+32+i*3;bar(V(x,0,z),V(x,G.F[1],z),V(1,0,0),m,o)});
   if(has('D')&&(!fd||fd==='D'))each((G,C,m,i,o)=>{const x=-32+i*3;bar(V(x,0,z),V(x,G.P[1],z),V(1,0,0),m,o)});
   if(has('H')&&(!fd||fd==='H'))each((G,C,m,i,o)=>{const y=16-i*3;bar(V(0,y,z),V(G.ax[0],y,z),V(0,1,0),m,o)});
+  if(has('bh')&&(!fd||fd==='bh'))each((G,C,m,i,o)=>{const x=-15+i*3;bar(V(x,G.P[1]+C.bl,z),V(x,G.P[1]+G.bTop,z),V(1,0,0),m,o)});
   const sm=stage.clientWidth<560;
   lab('E',g.T[0]+(sm?14:16),fd?g.T[1]+18:-6);lab('C',g.F[0]+(sm?22:34),g.F[1]+(fd?6:14));lab('D',sm?-22:-34,g.P[1]+(fd?6:22));lab('H',4,fd?22:4);
-  for(const[p,x,y]of[['W',20,g.P[1]+30],['G',-8,g.P[1]+46],['K',10,82],['J',30,70],['cas',g.cx,-8]])lab(p,x,y)}
+  lab('bh',sm?16:20,g.P[1]+(fd?g.bTop+5:36));for(const[p,x,y]of[['bw',20,g.P[1]+24],['bl',-20,g.P[1]+8],['bf',16,g.P[1]+14],['ba',-20,g.P[1]+44],['W',20,g.P[1]+30],['G',-8,g.P[1]+46],['K',10,82],['J',30,70],['cas',g.cx,-8]])lab(p,x,y)}
  else{if(has('W'))each((G,C,m,i,o)=>{const y=g.F[1]+10+i*3,h=C.W*IN/2;bar(V(g.F[0],y,-h),V(g.F[0],y,h),V(0,1,0),m,o)});
   if(Math.abs(g.wide-g0.wide)>.05){each((G,C,m,i,o)=>bar(V(50,3-i*3,-G.wide/2),V(50,3-i*3,G.wide/2),V(0,1,0),m,o));tag(at(50,-9,0),'總寬 '+g0.wide.toFixed(1)+' → '+g.wide.toFixed(1)+' cm')}
+  if(has('bw')){each((G,C,m,i,o)=>{const y=g.P[1]+g.bTop+4+i*3,h=C.bw*IN/2;bar(V(0,y,-h),V(0,y,h),V(0,1,0),m,o)});lab('bw',0,g.P[1]+g.bTop+18,0)}
   lab('W',g.F[0],g.F[1]+24,0)}
 }
 function build(){clearAll();const list=st.both?['m','f']:[st.who];
  for(const k of list){const r=solve(k),g=r.g,b=BODY[k],L=new T.Group();L.position.set(-35,0,list.length>1?(k==='m'?-52:52):0);world.add(L);
   const mv=new T.Group();mv.position.set(g.ax[0],g.ax[1],0);mv.rotation.z=r.a;L.add(mv);const o=new T.Group();o.position.set(-g.ax[0],-g.ax[1],0);mv.add(o);
-  chair(o,k,st.cfg[k],g);if(!st.bare&&st.scene!=='diff')person(o,k,g);const e=st.env,at=(x,y,z)=>V(x,y,z).add(L.position);
+  chair(o,k,st.cfg[k],g);if(!st.bare&&st.scene!=='diff'){const P=new T.Group();o.add(P);person(P,k,g);if(st.scene==='j3')P.traverse(m=>{if(m.isMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.22;m.material.depthWrite=false}})}const e=st.env,at=(x,y,z)=>V(x,y,z).add(L.position);
   if(st.scene==='curb')add(L,new T.BoxGeometry(110,e.curb,92),conc,V(r.x+55,e.curb/2,0));
   if(st.scene==='ramp'){const len=95,h=len*Math.tan(e.ramp*DEG),s=new T.Shape();s.moveTo(0,0);s.lineTo(len,0);s.lineTo(len,h);s.lineTo(0,0);add(L,new T.ExtrudeGeometry(s,{depth:92,bevelEnabled:false}),conc,V(r.x,0,-46))}
   if(st.scene==='table'){const X=r.x;add(L,new T.BoxGeometry(80,3,90),M(0xa8784a,{transparent:true,opacity:.72}),V(X+40,e.under+1.5,0));rod(L,V(X+40,0,0),V(X+40,e.under,0),4,4,steel,false);
@@ -268,12 +284,16 @@ function build(){clearAll();const list=st.both?['m','f']:[st.who];
   if(st.scene==='diff'){drawDiff(L,k,g,at);continue}
   const bad=r.hit==='踏板'||r.hit==='後傾'||r.hit==='門框'||(st.scene==='table'&&r.hit==='膝蓋'),zz=b.FW*IN/2+4;
   if(st.scene==='flat'&&st.view==='f'){rod(L,V(60,1,-g.wide/2),V(60,1,g.wide/2),.45,.45,ora,false);tag(at(60,-9,0),'總寬約 '+g.wide.toFixed(0)+' cm')}
+  else if(foc==='k'&&st.scene==='flat'){}
   else if(st.scene==='flat'||st.scene==='ramp'){dim(L,g.PF[0]+1,0,g.clear,zz,bad?red:ora);tag(at(g.PF[0]+8,-9,zz),(bad?'踏板先撞到 ':'踏板離地 ')+g.clear.toFixed(1)+' cm',bad)}
   else if(st.scene==='curb'){const p=r.p;add(L,new T.SphereGeometry(1.5,16,12),bad?red:ora,V(p[0],p[1],zz));tag(at(p[0]+34,Math.max(p[1],e.curb)+26,zz),bad?'踏板先撞到':r.hit==='小輪'?'踏板已越過，小輪抵住':'踏板高過坎',bad)}
   else if(st.scene==='hang'){const z=g.fz+4,A=g.ax,F=g.fin,seg=(x0,y0,x1,y1,m)=>{if(Math.hypot(x1-x0,y1-y0)>.3)rod(L,V(x0,y0,z),V(x1,y1,z),.4,.4,m,false)};
    add(L,new T.SphereGeometry(1.5,20,14),red,V(A[0],A[1],z));add(L,new T.SphereGeometry(1.3,20,14),ora,V(F[0],F[1],z));
    seg(A[0]-24,A[1],A[0]+24,A[1],red);seg(A[0],A[1]-14,A[0],A[1]+14,red);seg(F[0],F[1],F[0],A[1],ora);
    tag(at(A[0]+(foc?27:44),A[1]+6,z),'後輪軸心');tag(at(A[0]-(foc?16:40),A[1]-19,z),'指尖：'+finT(g))}
+  else if(st.scene==='j3'){const c=st.cfg[k],X=-16,z=0,y=h=>g.P[1]+h,ln=(h,m)=>rod(L,V(X-4,y(h),z),V(X+13,y(h),z),.35,.35,m,false);rod(L,V(X,y(0),z),V(X,y(g.bTop),z),.35,.35,ora,false);
+   ln(0,steel);ln(c.bl,ora);ln(g.bTop,ora);ln(g.psis,red);if(!st.bare)ln(g.scap,red);const t=(h,w)=>tag(at(X-(stage.clientWidth<560?4:16),y(h),z),w);
+   if(foc!=='k'){tag(at(-10,g.P[1]+g.bTop+14,0),'背靠上緣離座布 '+g.bTop.toFixed(1)+' cm')}else{t(0,'座布');t(g.bTop+1.5,'上緣 '+g.bTop.toFixed(1)+' cm');t(c.bl-.5,'下緣 '+c.bl.toFixed(1)+' cm');t(g.psis,'骨盆後上緣（估）');if(!st.bare)t(g.scap,'肩胛骨下緣（估）')}}
   else if(st.scene==='up'){}
   else if(st.scene==='door'){const y=1,x=g.ax[0]+34;rod(L,V(x,y,-g.wide/2),V(x,y,g.wide/2),.45,.45,bad?red:ora,false);for(const s of[-1,1])rod(L,V(x,y-3,s*g.wide/2),V(x,y+3,s*g.wide/2),.45,.45,bad?red:ora,false);tag(at(x,-8,0),'總寬約 '+g.wide.toFixed(0)+' cm',bad)}
   else tag(at(r.x,e.under+14,30),`離桌邊 ${r.gap.toFixed(0)} cm`+(bad?`，${r.hit}卡住`:''),bad);
@@ -281,12 +301,12 @@ function build(){clearAll();const list=st.both?['m','f']:[st.who];
  }draw()}
 
 /* ---------- 視角 ---------- */
-const VIEWS={q:['斜前方',.72,1.28],s:['正側面',0,1.5],f:['正前方',1.45,1.36],b:['斜後方',-.75,1.2],c:['前輪近看',.8,1.35],r:['後輪近看',.35,1.4]};let foc='',az=0,po=1.5,zoom=1;
+const VIEWS={q:['斜前方',.72,1.28],s:['正側面',0,1.5],f:['正前方',1.45,1.36],b:['斜後方',-.75,1.2],c:['前輪近看',.8,1.35],r:['後輪近看',.35,1.4],k:['背靠近看',-.95,1.25]};let foc='',az=0,po=1.5,zoom=1;
 function draw(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;const two=st.both,need=two&&Math.abs(az)>.3?265:215;let dist=zoom*Math.max(172/(2*Math.tan(15*DEG)),need/(2*Math.tan(15*DEG)*cam.aspect))*1.12;const c=V(st.scene==='flat'?-5:8,66,0);
- if(foc){const g=geo(st.who,st.cfg[st.who]);c.set(...(foc==='c'?[g.cx-33,14,8]:[g.ax[0]-35,30,g.axz]));dist=zoom*(foc==='c'?105:165)/Math.min(1,cam.aspect)}
- if(st.scene==='diff'&&!foc){const g=geo(st.who,st.cfg[st.who]),F={E:[(g.B[0]+g.T[0])/2+10,(g.B[1]+g.T[1])/2],C:[g.F[0]+18,g.F[1]-6],D:[-14,g.P[1]-6],H:[5,24]}[st.view==='f'?'':fd],k=2*Math.tan(15*DEG);c.set((F?F[0]:st.view==='f'?19:22)-35,F?F[1]:35,g.axz*(st.view==='s'?1:0));dist=zoom*Math.max((F?58:98)/k,(F?58:st.view==='f'?128:142)/(k*cam.aspect))}
+ if(foc){const g=geo(st.who,st.cfg[st.who]);c.set(...(foc==='k'?[-37,g.P[1]+(st.scene==='j3'?24:16),0]:foc==='c'?[g.cx-33,14,8]:[g.ax[0]-35,30,g.axz]));dist=zoom*(foc==='c'?105:foc==='k'?(st.scene==='j3'?145:115):165)/Math.min(1,cam.aspect)}
+ if(st.scene==='diff'&&!foc){const g=geo(st.who,st.cfg[st.who]),F={E:[(g.B[0]+g.T[0])/2+10,(g.B[1]+g.T[1])/2],C:[g.F[0]+18,g.F[1]-6],D:[-14,g.P[1]-6],H:[5,24],bh:[2,g.P[1]+14]}[st.view==='f'?'':fd],k=2*Math.tan(15*DEG);c.set((F?F[0]:st.view==='f'?19:22)-35,F?F[1]:35,g.axz*(st.view==='s'?1:0));dist=zoom*Math.max((F?58:98)/k,(F?58:st.view==='f'?128:142)/(k*cam.aspect))}
  cam.position.set(c.x+dist*Math.sin(po)*Math.sin(az),c.y+dist*Math.cos(po),dist*Math.sin(po)*Math.cos(az));cam.lookAt(c);cam.updateProjectionMatrix();cam.updateMatrixWorld();ren.render(scene,cam);
- for(const[p,e]of tags){const q=p.clone().project(cam),hw=e.offsetWidth/2+4;e.style.left=Math.max(hw,Math.min(w-hw,(q.x+1)/2*w))+'px';e.style.top=Math.max(16,Math.min(h-18,(1-q.y)/2*h))+'px'}}
+ for(const[p,e]of tags){const q=p.clone().project(cam),hw=e.offsetWidth/2+4,hh=e.offsetHeight/2+4;e.style.left=Math.max(hw,Math.min(w-hw,(q.x+1)/2*w))+'px';e.style.top=Math.max(hh,Math.min(h-hh,(1-q.y)/2*h))+'px'}}
 let drag=null;const cv=ren.domElement;
 cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;if(e.pointerType==='mouse')po=Math.max(.35,Math.min(1.55,po-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];st.view='';press('views',st.view);draw()});
@@ -296,22 +316,22 @@ const zm=f=>{zoom=Math.max(.35,Math.min(1.5,zoom*f));draw()};
 /* ---------- 介面 ---------- */
 const press=(id,v)=>$(id).querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
 function btns(id,o,fn){$(id).innerHTML=Object.entries(o).map(([k,t])=>`<button type="button" id="${id}-${k}" data-v="${k}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b)fn(b.dataset.v)}}
-const FL=[['W','座寬',14,16,1,'″'],['C','前座高',16,21,.5,'″'],['D','後座高',14.5,20,.5,'″'],['E','座布前緣到踏板',13.5,19,.5,'″'],['G','背管對地角度',80,101,3,'°'],['H','重心位置（後輪軸往前）',0,5,.25,'″'],['K','後輪外傾角',0,6,2,'°'],['J','後輪間距',1,1.25,.25,'″'],['cas','小輪直徑',4,5,1,'″'],['nw','坐墊寬度方向',7,9,1,' 顆'],['nd','坐墊深度方向',8,10,1,' 顆'],['cu','坐下後坐墊厚度',1.5,8.5,.5,' cm'],['sT','坐墊面到肩膀頂端',46,66,.5,' cm']];
-const EL={diff:[],curb:[['curb','坎的高度',2,20,1,' cm'],['pitch','翹輪角度',0,20,1,'°'],['go','往前靠近',0,100,5,'%']],ramp:[['ramp','斜坡角度',3,30,1,'°']],up:[['up','上坡角度',0,20,1,'°']],door:[['door','門框淨寬',55,90,1,' cm']],hang:[],table:[['under','桌板下緣高度',62,78,1,' cm'],['base','桌腳底座高度',2,18,1,' cm']],flat:[]};
+const FL=[['W','座寬',14,16,1,'″'],['C','前座高',16,21,.5,'″'],['D','後座高',14.5,20,.5,'″'],['E','座布前緣到踏板',13.5,19,.5,'″'],['G','背管對地角度',80,101,3,'°'],['H','重心位置（後輪軸往前）',0,5,.25,'″'],['K','後輪外傾角',0,6,2,'°'],['J','後輪間距',1,1.25,.25,'″'],['cas','小輪直徑',4,5,1,'″'],['nw','坐墊寬度方向',7,9,1,' 顆'],['nd','坐墊深度方向',8,10,1,' 顆'],['cu','坐下後坐墊厚度',1.5,8.5,.5,' cm'],['sT','坐墊面到肩膀頂端',46,66,.5,' cm'],['bw','背靠寬度',12,16,2,'″'],['bh','背靠高度',6.5,9.5,1.5,'″'],['bl','背靠下緣離座布',4,14,.5,' cm'],['bf','背靠貼合面離背管',0,6,.5,' cm'],['ba','背靠角度微調（五金）',-6,10,1,'°']];
+const EL={diff:[],curb:[['curb','坎的高度',2,20,1,' cm'],['pitch','翹輪角度',0,20,1,'°'],['go','往前靠近',0,100,5,'%']],ramp:[['ramp','斜坡角度',3,30,1,'°']],up:[['up','上坡角度',0,20,1,'°']],door:[['door','門框淨寬',55,90,1,' cm']],hang:[],j3:[],table:[['under','桌板下緣高度',62,78,1,' cm'],['base','桌腳底座高度',2,18,1,' cm']],flat:[]};
 const sl=(p,a)=>a.map(([k,t,lo,hi,s,u])=>`<label class="s" for="${p}${k}"><span>${t}</span><output id="o${p}${k}"></output><input type="range" id="${p}${k}" data-k="${k}" data-u="${u}" min="${lo}" max="${hi}" step="${s}"></label>`).join('');
 $('ctl').innerHTML=sl('c',FL);
 const say=(e,v)=>{const u=e.dataset.u;$('o'+e.id).textContent=v+u+(u==='″'?`（${(v*IN).toFixed(1)} cm）`:'')};
 $('ctl').oninput=e=>{st.cfg[st.who][e.target.dataset.k]=+e.target.value;sync()};
 $('env').oninput=e=>{st.env[e.target.dataset.k]=+e.target.value;sync()};
 const useS=()=>{if(st.scene==='diff'&&!changes(st.who).length)st.cfg[st.who]={...PRE[st.who].s[1]}};
-$('chg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p,same=fd===p&&st.scene==='diff';if(st.scene!=='diff'){st.scene='diff';envUI()}setView(/^[WKJ]$/.test(p)&&!same?'f':'s');fd=same?'':p;sync();stage.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
-btns('scenes',SC,v=>{st.scene=v;useS();if(v==='hang')st.bare=false;setView(v==='flat'?'q':v==='hang'?'r':v==='door'?'f':'s');envUI();sync()});
+$('chg').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=b.dataset.p,same=fd===p&&st.scene==='diff';if(st.scene!=='diff'){st.scene='diff';envUI()}setView(/^([WKJ]|bw)$/.test(p)&&!same?'f':'s');fd=same?'':p;sync();stage.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+btns('scenes',SC,v=>{st.scene=v;useS();if(v==='hang')st.bare=false;setView(v==='flat'?'q':v==='hang'?'r':v==='j3'?'k':v==='door'?'f':'s');envUI();sync()});
 btns('who',{m:'調整男方',f:'調整女方'},v=>{st.who=v;fd='';useS();sync()});
 btns('presets',{q:'目前規格',s:'建議起點'},v=>{st.cfg[st.who]={...PRE[st.who][v][1]};fd='';sync()});
 btns('views',{...Object.fromEntries(Object.entries(VIEWS).map(([k,v])=>[k,v[0]])),in:'放大',out:'縮小'},v=>{if(v==='in')return zm(.8);if(v==='out')return zm(1.25);setView(v);sync()});
 $('bare').onchange=e=>{st.bare=e.target.checked;sync()};
 $('both').onchange=e=>{st.both=e.target.checked;if(st.both&&st.scene==='diff'){st.scene='flat';envUI();setView('q');st.both=true}else if(foc)setView('q');sync()};
-function setView(v){st.view=v;fd='';if(st.scene==='diff')st.both=false;foc=v==='c'||v==='r'?v:'';zoom=1;if(foc)st.both=false;az=VIEWS[v][1];po=VIEWS[v][2];if(st.scene!=='flat'&&(v==='s'||st.scene==='door'))st.both=false;if(st.scene==='hang'&&v==='r'){az=0;po=Math.PI/2}}
+function setView(v){st.view=v;fd='';if(st.scene==='diff')st.both=false;foc=/^[crk]$/.test(v)?v:'';zoom=1;if(foc)st.both=false;az=VIEWS[v][1];po=VIEWS[v][2];if(st.scene!=='flat'&&(v==='s'||st.scene==='door'))st.both=false;if(st.scene==='hang'&&v==='r'){az=0;po=Math.PI/2}if(st.scene==='j3'&&v==='k'){az=-.3;po=1.45}}
 function colUI(){const c=st.col[st.who],a=document.activeElement?.id;
  $('col').innerHTML=['an','rw',c.rw==='dl'?'dl':'sp','hu'].map(k=>{const[t,n,o]=COLS[k],B=(v,l,x)=>`<button type="button" class="sw" id="q${k}${v}" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${x}${l}</button>`;
   return `<fieldset><legend>${BODY[st.who].n}：${t}</legend>${n?`<small>${n}</small>`:''}<div class="row">${k==='rw'?Object.entries(RW).map(([v,l])=>B(v,l,'')).join(''):[...o].map(v=>B(v,CO[v][0],`<i style="background:#${CO[v][1].toString(16).padStart(6,'0')}"></i>`)).join('')}</div></fieldset>`}).join('');if(a)$(a)?.focus()}
@@ -324,27 +344,28 @@ function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k];
  const r=solve(k),g=r.g,q=geo(k,PRE[k].q[1]);
  const fit=g.fit<-1?`腳大約懸空 ${f1(-g.fit)} cm`:g.fit>1?`膝蓋被頂高約 ${f1(g.fit)} cm`:'腳踩穩，大腿貼著坐墊';
  const cs=n=>(1.4375+1.6875*n)*IN,fits=(n,v)=>{const cm=v*IN,t={7:[31,35],8:[35,39.5],9:[39.5,44],10:[44,48.5]}[n];return cm<t[0]?1:cm>=t[1]?-1:0},fw=fits(c.nw,c.W),fd=fits(c.nd,b.D);
- const bd=band(k,c),sg=(x,p,n)=>(x>=0?p:n)+' '+f1(Math.abs(x)),ie=idealE(k,c),gap=1+b.bp-b.D*IN,side=c.W*IN-b.hip,elV=bd.elb[0]>=100&&bd.elb[1]<=120?'整段都在參考範圍內':bd.elb[1]<100||bd.elb[0]>120?'整段都在參考範圍外':'有一部分超出參考範圍，留給後座高微調';
- const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${c.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${ie}″ 最貼合。算進誤差是 ${f1(ie-(bd.fit[1]-bd.fit[0])/2/IN)} 至 ${f1(ie+(bd.fit[1]-bd.fit[0])/2/IN)}″，踏板要能上下調`],['膝窩到座布前緣',`約 ${f1(gap)} cm`,`算進誤差約 ${f1(gap-1.5)} 至 ${f1(gap+1.5)} cm。`+'一般留 2.5 至 5 cm。實際會隨背靠裝的前後位置改變'],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(c.W*IN)} cm`,b.hip>c.W*IN?`臀部比座寬多 ${f1(b.hip-c.W*IN)} cm，側板可能壓到大腿外側，要實際試坐。算進誤差是${sg(-side-1,'多','剩')} 至多 ${f1(1-side)} cm`:`左右共剩 ${f1(side)} cm，算進誤差是${sg(side-1,'剩','不足')} 至剩 ${f1(side+1)} cm`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°',`算進誤差約 ${bd.elb[0].toFixed(0)} 至 ${bd.elb[1].toFixed(0)}°，${elV}。參考範圍 100 至 120°，太小代表坐太低，太大代表坐太高`],['垂手時指尖對輪軸',finT(g),`算進誤差，高低約${sg(bd.fy[0],'高','低')} 至${sg(bd.fy[1],'高','低')} cm。以輪軸中心為準，常見的參考是指尖剛好垂到輪軸附近`],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
+ const bd=band(k,c),sg=(x,p,n)=>(x>=0?p:n)+' '+f1(Math.abs(x)),ie=idealE(k,c),gap=c.bf+b.bp-b.D*IN,side=c.W*IN-b.hip,elV=bd.elb[0]>=100&&bd.elb[1]<=120?'整段都在參考範圍內':bd.elb[1]<100||bd.elb[0]>120?'整段都在參考範圍外':'有一部分超出參考範圍，留給後座高微調';
+ const rows=[['坐墊顆數',`${c.nw}×${c.nd}，約 ${cs(c.nw).toFixed(0)}×${cs(c.nd).toFixed(0)} cm`,`對照 ROHO 尺寸表：寬度${['偏窄','符合','偏寬'][fw+1]}（座寬 ${c.W}″）、深度${['偏短','符合','偏長'][fd+1]}（座深 ${b.D}″）`],['踏板離地',f1(g.clear)+' cm',dl(g.clear,q.clear,' cm')+`；小輪一半高是 ${f1(g.cr)} cm`],['腳和踏板',fit,`照這個身形估算，座布前緣到踏板約 ${ie}″ 最貼合。算進誤差是 ${f1(ie-(bd.fit[1]-bd.fit[0])/2/IN)} 至 ${f1(ie+(bd.fit[1]-bd.fit[0])/2/IN)}″，踏板要能上下調`],['膝窩到座布前緣',`約 ${f1(gap)} cm`,`算進誤差約 ${f1(gap-2.1)} 至 ${f1(gap+2.1)} cm。`+'一般留 2.5 至 5 cm。背靠往前裝 1 cm，這裡就多空 1 cm'],['背靠上緣',`離座布 ${f1(g.bTop)} cm`,`比估計的骨盆後上緣高 ${f1(g.bTop-g.psis)} cm，比肩胛骨下緣低 ${f1(g.scap-g.bTop)} cm。骨盆要托得住，又不能頂到肩胛骨`],['背靠寬度',`${c.bw}″，座寬 ${c.W}″`,(c.W<c.bw?`原廠建議 ${c.bw}″ 配 ${c.bw} 至 ${c.bw+2}″ 的背管，這組不在範圍內，要先試裝`:c.W>c.bw+2?'背管太寬，五金可能不夠長':'在原廠建議的背管寬度範圍內')+`。背靠和側板每邊${g.jside<.5?'幾乎沒有空隙，可能會碰到':'約剩 '+f1(g.jside)+' cm'}`],['臀寬和座寬',`${b.hip} cm，座寬 ${f1(c.W*IN)} cm`,b.hip>c.W*IN?`臀部比座寬多 ${f1(b.hip-c.W*IN)} cm，側板可能壓到大腿外側，要實際試坐。算進誤差是${sg(-side-1,'多','剩')} 至多 ${f1(1-side)} cm`:`左右共剩 ${f1(side)} cm，算進誤差是${sg(side-1,'剩','不足')} 至剩 ${f1(side+1)} cm`],['膝蓋頂高度',f1(g.kneeTop)+' cm',dl(g.kneeTop,q.kneeTop,' cm')],['前後座高差',f1((c.C-c.D)*IN)+' cm',`座面傾斜 ${f1(g.th/DEG)}°`],['座面和背夾角',f1(g.sba)+'°',dl(g.sba,q.sba,'°')],['手在推圈頂的肘角',f1(g.elb)+'°',`算進誤差約 ${bd.elb[0].toFixed(0)} 至 ${bd.elb[1].toFixed(0)}°，${elV}。參考範圍 100 至 120°，太小代表坐太低，太大代表坐太高`],['垂手時指尖對輪軸',finT(g),`算進誤差，高低約${sg(bd.fy[0],'高','低')} 至${sg(bd.fy[1],'高','低')} cm。以輪軸中心為準，常見的參考是指尖剛好垂到輪軸附近`],['總寬',`約 ${f1(g.wide)} cm`,dl(g.wide,q.wide,' cm')+'；門框每邊至少再留 4 至 5 cm 給手'],['坐直時後傾極限',`約 ${f1(g.tip)}°`,dl(g.tip,q.tip,'°')+'；上坡時身體前傾會更穩'],['斜坡底踏板極限',f1(g.rampMax)+'°',dl(g.rampMax,q.rampMax,'°')]];
  $('res').innerHTML=rows.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}<small>${x[2]}</small></dd></div>`).join('');
  const ch=changes(k),ft=x=>x.fit<-1?'懸空 '+f1(-x.fit)+' cm':x.fit>1?'膝蓋被頂高 '+f1(x.fit)+' cm':'踩穩';
  if(fd&&!ch.some(x=>x.p===fd))fd='';
  $('leg').hidden=st.scene!=='diff';$('dh').textContent=ch.length?`${b.n}要調整的 ${ch.length} 項`:`${b.n}：和報價單相同`;
  const af=document.activeElement?.id;$('chg').innerHTML=ch.map((x,i)=>`<li><button type="button" data-p="${x.p}" id="g${x.p}" aria-pressed="${fd===x.p}">${i+1}. ${x.name}<b><s>${x.a}</s> → <em>${x.b}</em></b><span>${x.way}，差 ${x.amt}</span></button></li>`).join('');
  if(af?.[0]==='g')$(af)?.focus({preventScroll:true});
- const ef=[['踏板離地',f1(q.clear)+' cm',f1(g.clear)+' cm'],['腳和膝蓋',ft(q),ft(g)],['手肘',q.elb.toFixed(0)+'°',g.elb.toFixed(0)+'°'],['坐直時後傾極限',f1(q.tip)+'°',f1(g.tip)+'°'],['總寬',f1(q.wide)+' cm',f1(g.wide)+' cm']].filter(x=>x[1]!==x[2]);
+ const ef=[['踏板離地',f1(q.clear)+' cm',f1(g.clear)+' cm'],['腳和膝蓋',ft(q),ft(g)],['手肘',q.elb.toFixed(0)+'°',g.elb.toFixed(0)+'°'],['背靠上緣',f1(q.bTop)+' cm',f1(g.bTop)+' cm'],['坐直時後傾極限',f1(q.tip)+'°',f1(g.tip)+'°'],['總寬',f1(q.wide)+' cm',f1(g.wide)+' cm']].filter(x=>x[1]!==x[2]);
  $('eff').textContent=ch.length?(ef.length?'調整後的影響：'+ef.map(x=>x[0]+' '+x[1]+' → '+x[2]).join('；')+'。':''):'按「建議起點」就會列出建議調整的項目。';$('todo').textContent=TODO[k];
  let t,bad=false;
  if(st.scene==='diff')t=ch.length?`${b.n}：藍線是報價單，橘線是調整後。點下面的項目可以放大看。`:`${b.n}：目前和報價單相同，沒有差別可以比。`;
  if(st.scene==='flat')t=`${b.n}：踏板離地 ${f1(g.clear)} cm，${fit}。`;
  if(st.scene==='hang')t=`${b.n}：雙手自然垂下，指尖和後輪軸心相比，${finT(g)}。`;
+ if(st.scene==='j3')t=`${b.n}：J3 PA ${c.bw}″ 寬、${c.bh}″ 高，上緣離座布 ${f1(g.bTop)} cm，比骨盆後上緣高 ${f1(g.bTop-g.psis)} cm。`;
  if(st.scene==='curb'){bad=r.hit==='踏板';t=bad?`${b.n}：踏板先撞到 ${e.curb} cm 的坎，要先翹輪約 ${r.need}° 踏板才過得去。`:r.plateOk?`${b.n}：踏板高過這個坎，只要在小輪碰到之前翹起來就好。`:`${b.n}：再往前，踏板會先撞到坎。`}
  if(st.scene==='ramp'){bad=!!r.hit;t=bad?`${b.n}：${e.ramp}° 的坡，踏板會先頂到坡面。`:`${b.n}：${e.ramp}° 的坡，踏板過得去。`}
  if(st.scene==='up'){bad=!!r.hit;t=bad?`${b.n}：${e.up}° 的坡，坐直不動會往後翻。`:`${b.n}：${e.up}° 的坡，坐直時離後翻還有約 ${f1(g.tip-e.up)}°。用力推輪會吃掉一部分。`}
  if(st.scene==='door'){bad=r.hit==='門框';t=bad?`${b.n}：總寬約 ${f1(g.wide)} cm，過不了 ${e.door} cm 的門。`:`${b.n}：總寬約 ${f1(g.wide)} cm，每邊剩 ${f1(r.side)} cm${r.hit?'，手推著過會夾到':'，手推著也過得去'}。`}
  if(st.scene==='table'){bad=r.hit==='膝蓋'||r.hit==='踏板';t=`${b.n}：身體離桌邊約 ${r.gap.toFixed(0)} cm，最先碰到的是${r.hit}。`}
  $('verdict').textContent=t;$('verdict').className='verdict'+(bad?' bad':'');build()}
-const boot=d=>{if(d&&d.cfg){Object.assign(st,d);for(const k of['m','f'])st.cfg[k]={...PRE[k].q[1],...st.cfg[k],wh:24};st.col={m:{...COL0.m,...d.col?.m},f:{...COL0.f,...d.col?.f}};st.env={curb:10,pitch:0,go:100,ramp:12,under:74,base:9,door:70,up:8,...st.env};if(VIEWS[st.view]){foc=/^[cr]$/.test(st.view)?st.view:'';az=VIEWS[st.view][1];po=VIEWS[st.view][2]}}if(new URLSearchParams(location.search).get('who')==='f'){st.who='f';st.both=false}envUI();sync()};
+const boot=d=>{if(d&&d.cfg){Object.assign(st,d);for(const k of['m','f'])st.cfg[k]={...PRE[k].q[1],...st.cfg[k],wh:24};st.col={m:{...COL0.m,...d.col?.m},f:{...COL0.f,...d.col?.f}};st.env={curb:10,pitch:0,go:100,ramp:12,under:74,base:9,door:70,up:8,...st.env};if(VIEWS[st.view]){foc=/^[crk]$/.test(st.view)?st.view:'';az=VIEWS[st.view][1];po=VIEWS[st.view][2]}}if(new URLSearchParams(location.search).get('who')==='f'){st.who='f';st.both=false}envUI();sync()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>JSON.parse(JSON.stringify(st)));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 const ro=new ResizeObserver(draw);ro.observe(stage);
