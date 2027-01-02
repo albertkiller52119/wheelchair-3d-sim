@@ -79,7 +79,8 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:700;padding:0}fie
 <section class="pane" id="p-note" role="tabpanel" aria-labelledby="tabs-note" hidden>
 <h2>這個模型能做什麼</h2><p>適合比較「改了會差多少」。真正下單的尺寸，要以實際坐上去量的為準。</p>
 <h2>尺寸怎麼來</h2>
-<p>「報價單」是原本的報價，加上後來決定的外傾角 2°、不裝推把、特製側板和 24″ 後輪。報價單上的「小腿長」先當成座布到踏板的距離，還要和廠商確認。</p>
+<p>「報價單」的尺寸全部照 2026 年 12 月 28 日的報價單，包括外傾角 0°。「建議尺寸」是打算調整的內容，還沒跟廠商確認。</p>
+<p>報價單沒寫後輪間距，先用 1″。圖上沒畫推把，側板是示意。報價單上的「小腿長」先當成座布到踏板的距離，還要和廠商確認。</p>
 <p>量法照 TiLite 2026 年 3 月訂購單：座高從地面量到座管上緣，座布到踏板不含坐墊，背管角度是和地面的夾角。</p>
 <h2>身體尺寸</h2>
 <p>人形照兩人實際量的尺寸做。上臂加前臂和臂展對不起來，所以手臂縮短一點：男方 2.4 cm、女方 4.9 cm。</p>
@@ -98,8 +99,8 @@ const BODY={
  m:{n:'男方',H:175,D:17,FW:11,thigh:39,shank:41,ua:28.8,fa:34.8,hip:37.5,bp:45,ps:16,si:17,sT:61,hl:18.4,sh:18,shell:7,cm:.167,shirt:0x2f5d8a,pants:0x33373d,hair:0x1d1a18,g:1},
  f:{n:'女方',H:158,D:16,FW:10,thigh:39.3,shank:37.6,ua:27,fa:29.6,hip:36,bp:44.5,ps:14.5,si:15,sT:53,hl:16.2,sh:14.5,shell:4.5,cm:.234,shirt:0xb5475a,pants:0x4a4f63,hair:0x2a1c17,g:.87}};
 const PRE={
- m:{q:['目前規格',{C:20.5,D:18,E:17,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:6.5,bl:7.5,bf:2.5,ba:0}],s:['建議起點',{C:20,D:17.5,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:8,bl:7.5,bf:2.5,ba:0}]},
- f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:53,bw:14,bh:6.5,bl:6,bf:2.5,ba:0}],s:['建議起點',{C:18.5,D:17,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:53,bw:14,bh:8,bl:6,bf:2.5,ba:0}]}};
+ m:{q:['目前規格',{C:20.5,D:18,E:17,G:92,H:2,cas:4,K:0,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:6.5,bl:7.5,bf:2.5,ba:0}],s:['建議起點',{C:20,D:17.5,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:5.5,nw:8,nd:9,W:15,sT:61,bw:14,bh:8,bl:7.5,bf:2.5,ba:0}]},
+ f:{q:['目前規格',{C:17.5,D:15,E:13.5,G:92,H:2.5,cas:4,K:0,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:53,bw:14,bh:6.5,bl:6,bf:2.5,ba:0}],s:['建議起點',{C:18.5,D:17,E:14.5,G:92,H:2,cas:4,K:2,J:1,wh:24,cu:3.5,nw:8,nd:9,W:14,sT:53,bw:14,bh:8,bl:6,bf:2.5,ba:0}]}};
 /* 配色：選項照訂購單 */
 const CO={k:['黑',0x1c1d1f],o:['橘',0xf26a12],r:['紅',0xc4161c],b:['藍',0x1f5fc4],w:['白',0xf4f4f2],p:['粉紅',0xf0569a],v:['紫',0x6a35a8],g:['綠',0x2f9e3f],y:['金',0xc99a2e],s:['銀',0xc9ccce]};
 const COLS={an:['前叉、前輪座、前輪蓋','陽極套組。選黑色以外的顏色要加價','kygvobr'],rw:['後輪款式','LX 可選輻條色；Design Lab LX 的輻條只有黑色，改選輪轂和輪框的顏色，價格較高',''],sp:['後輪輻條','','krbwopvg'],dl:['後輪輪轂和輪框','','ygbrvo'],hu:['前輪輪框','LiteSpeed-7 鋁合金前輪只有這兩色','ks']};
@@ -265,6 +266,7 @@ const finT=g=>`${Math.abs(g.fx)<.5?'前後對齊':(g.fx>0?'前 ':'後 ')+Math.ab
 function clearAll(){world.traverse(m=>{if(m.geometry)m.geometry.dispose()});scene.remove(world);world=new T.Group();scene.add(world);tags.splice(0).forEach(t=>t[1].remove())}
 function dim(o,x,y0,y1,z,mat){rod(o,V(x,y0,z),V(x,y1,z),.35,.35,mat,false);for(const y of[y0,y1])rod(o,V(x-4,y,z),V(x+4,y,z),.35,.35,mat,false)}
 const line=c=>new T.MeshBasicMaterial({color:new T.Color(c).convertSRGBToLinear(),depthTest:false,transparent:true}),oldM=line(0x2f7de1),newM=line(0xe8590c),greM=line(0x4a4e52);
+const NEAR={c:['cas','E'],r:['H','K','J','D'],k:['bh','bw','bl','bf','ba','G']};
 function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=changes(k),has=p=>ch.some(x=>x.p===p),front=st.view==='f';
  L.traverse(m=>{if(m.isMesh||m.isInstancedMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.3;m.material.depthWrite=false}});
  const R=(a,b,m,w=.55,o=5)=>{const x=rod(L,a,b,w,w,m,false);x.castShadow=x.receiveShadow=false;x.renderOrder=o};
@@ -273,7 +275,7 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=chang
  [[g0,q,oldM,5],[g,c,newM,6]].forEach(([G,C,m,o])=>{const hw=C.W*IN/2-1.3;for(const s of front?[-1,1]:[1]){
    seg([[G.P[0]+G.back[0]*28,G.P[1]+G.back[1]*28],G.P,G.F,G.B,G.T,[G.PF[0],G.T[1]]],hw*s,m,o);
    if((has('H')||has('K')||has('J')||has('W'))&&s===1||front){const t=new T.Mesh(new T.TorusGeometry(G.R,.4,6,80),m);t.position.set(G.ax[0],G.ax[1],G.axz*s);t.rotation.x=-s*G.ca;t.renderOrder=o;L.add(t);if(!front){const d=new T.Mesh(new T.SphereGeometry(1.1,16,12),m);d.position.set(G.ax[0],G.ax[1],G.axz);d.renderOrder=o;L.add(d)}}}});
- const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p)return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);const E=tags[tags.length-1][1];E.classList.add('df');E.dataset.p=p;E.tabIndex=0;E.setAttribute('role','button')};
+ const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p||foc&&!NEAR[foc].includes(p))return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);const E=tags[tags.length-1][1];E.classList.add('df');E.dataset.p=p;E.tabIndex=0;E.setAttribute('role','button')};
  const each=f=>{f(g0,q,oldM,0,5);f(g,c,newM,1,6)};
  if(!front){
   if(has('E')&&(!fd||fd==='E'))each((G,C,m,i,o)=>{const x=16+i*3;bar(V(G.B[0]+x,G.B[1],z),V(G.T[0]+x,G.T[1],z),V(1,0,0),m,o)});
@@ -282,12 +284,12 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=PRE[k].q[1],g0=geo(k,q),ch=chang
   if(has('H')&&(!fd||fd==='H'))each((G,C,m,i,o)=>{const y=16-i*3;bar(V(0,y,z),V(G.ax[0],y,z),V(0,1,0),m,o)});
   if(has('bh')&&(!fd||fd==='bh'))each((G,C,m,i,o)=>{const x=-15+i*3;bar(V(x,G.P[1]+C.bl,z),V(x,G.P[1]+G.bTop,z),V(1,0,0),m,o)});
   const sm=stage.clientWidth<560;
-  lab('E',g.T[0]+(sm?14:16),fd?g.T[1]+18:-6);lab('C',g.F[0]+(sm?22:34),g.F[1]+(fd?6:14));lab('D',sm?-22:-34,g.P[1]+(fd?6:22));lab('H',4,fd?22:4);
-  lab('bh',sm?16:20,g.P[1]+(fd?g.bTop+5:36));for(const[p,x,y]of[['bw',38,g.P[1]-4],['bl',-20,g.P[1]+8],['bf',16,g.P[1]+14],['ba',-20,g.P[1]+44],['W',38,g.P[1]-22],['G',-8,g.P[1]+46],['K',8,34],['J',8,20],['cas',g.cx,-8]])lab(p,x,y)}
+  lab('E',g.T[0]+(sm?14:16),fd?g.T[1]+18:-6);lab('C',g.F[0]+(sm?22:34),g.F[1]+(fd?6:sm?9:14));lab('D',sm?-22:-34,g.P[1]+(fd?6:22));lab('H',4,fd?22:4);
+  lab('bh',sm?16:20,g.P[1]+(foc==='k'?g.bTop-9:fd?g.bTop+5:36));for(const[p,x,y]of[['bw',38,g.P[1]-4],['bl',-20,g.P[1]+8],['bf',16,g.P[1]+14],['ba',-20,g.P[1]+44],['W',38,g.P[1]-22],['G',-8,g.P[1]+46],['K',8,34],['J',8,20],['cas',g.cx,-8]])lab(p,x,y)}
  else{if(has('W'))each((G,C,m,i,o)=>{const y=g.F[1]+10+i*3,h=C.W*IN/2;bar(V(g.F[0],y,-h),V(g.F[0],y,h),V(0,1,0),m,o)});
   if(Math.abs(g.wide-g0.wide)>.05){each((G,C,m,i,o)=>bar(V(50,3-i*3,-G.wide/2),V(50,3-i*3,G.wide/2),V(0,1,0),m,o));tag(at(50,-9,0),'總寬 '+g0.wide.toFixed(1)+' → '+g.wide.toFixed(1)+' cm')}
   if(has('bw')){each((G,C,m,i,o)=>{const y=g.P[1]+g.bTop+4+i*3,h=C.bw*IN/2;bar(V(0,y,-h),V(0,y,h),V(0,1,0),m,o)});lab('bw',0,g.P[1]+g.bTop+18,0)}
-  lab('W',g.F[0],g.F[1]+24,0)}
+  const sm=stage.clientWidth<560;lab('K',g.ax[0],g.ax[1]+4,-g.axz-(sm?10:16));lab('J',g.ax[0],g.ax[1]-16,-g.axz-(sm?10:16));lab('W',g.F[0],g.F[1]+24,0)}
 }
 /* 尺寸規格：直接標在輪椅上。橘框是和報價單不同的，灰框相同 */
 const inch=v=>v+'″ / '+(v*IN).toFixed(1)+' cm';
@@ -365,7 +367,7 @@ const GR=[['車架',c=>`寬 ${c.W}″，高 ${c.C}／${c.D}″`,[['C','前座高
  ['坐墊和身體',c=>`坐墊 ${c.nw}×${c.nd} 顆`,[['nw','坐墊寬',7,9,1,' 顆'],['nd','坐墊深',8,10,1,' 顆'],['cu','坐下後坐墊厚度',1.5,8.5,.5,' cm'],['sT','坐墊面到肩膀',46,66,.5,' cm']]]];
 const FL=GR.flatMap(g=>g[2]);
 const HINT={m:{bw:'先量背靠會托到的身體最寬處：33 cm 以內選 14″，33 至 38 cm 選 16″。16″ 裝在 15″ 座寬上幾乎貼到側板，要先試裝。',cu:'還沒量，先用估計值。'},f:{W:'臀寬 36 cm，比 14″ 多 0.4 cm。14″ 和 15″ 都試坐過再決定。',sT:'量到 51 cm，看起來偏低，先用 53 cm，等重量。',cu:'還沒量，先用估計值。'}};
-const HB={K:'報價單寫 0°，已決定改 2°。',J:'報價單沒寫，要和廠商確認。',H:'往前比較好推，也比較容易後翻。'};
+const HB={G:'從地面量，不是從座面量。先照 92°，交車後可微調的範圍要問廠商。',K:'報價單是 0°，打算改 2°，還沒跟廠商說。',J:'報價單沒寫，要和廠商確認。',H:'往前比較好推，也比較容易後翻。'};
 const EL={curb:[['curb','坎的高度',2,20,1,' cm'],['pitch','翹輪角度',0,20,1,'°'],['go','往前靠近',0,100,5,'%']],ramp:[['ramp','斜坡角度',3,30,1,'°']],up:[['up','上坡角度',0,20,1,'°']],door:[['door','門框淨寬',55,90,1,' cm']],table:[['under','桌板下緣高度',62,78,1,' cm'],['base','桌腳底座高度',2,18,1,' cm']]};
 const sl=(p,a)=>a.map(([k,t,lo,hi,s,u])=>`<label class="s" id="l${p}${k}" for="${p}${k}"><span>${t}</span><output id="o${p}${k}"></output><input type="range" id="${p}${k}" data-k="${k}" data-u="${u}" min="${lo}" max="${hi}" step="${s}"><small id="h${p}${k}" hidden></small></label>`).join('');
 $('ctl').innerHTML=GR.map((g,i)=>`<details${i?'':' open'}><summary>${g[0]}<span id="sum${i}"></span></summary>${sl('c',g[2])}</details>`).join('');
