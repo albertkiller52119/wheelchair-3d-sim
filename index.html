@@ -78,6 +78,7 @@ fieldset{border:0;margin:0 0 18px;padding:0}legend{font-weight:700;padding:0}fie
 <section class="pane" id="p-col" role="tabpanel" aria-labelledby="tabs-col" hidden><div id="col"></div></section>
 <section class="pane" id="p-note" role="tabpanel" aria-labelledby="tabs-note" hidden>
 <h2>這個模型能做什麼</h2><p>適合比較「改了會差多少」。真正下單的尺寸，要以實際坐上去量的為準。</p>
+<p>在圖上拖曳可以轉方向，滑鼠滾輪可以放大縮小，也可以按右上角的＋和－。</p>
 <h2>尺寸怎麼來</h2>
 <p>「報價單」的尺寸全部照 2026 年 12 月 28 日的報價單，包括外傾角 0°。「建議尺寸」是打算調整的內容，還沒跟廠商確認。</p>
 <p>報價單沒寫後輪間距，先用 1″。背管高 11″ 勾在有推把的那一列，不裝推把要改勾，也要確認。圖上沒畫推把，側板是示意。報價單上的「小腿長」先當成座布到踏板的距離，還要和廠商確認。</p>
@@ -384,6 +385,8 @@ cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCa
 cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;if(e.pointerType==='mouse')po=Math.max(.35,Math.min(1.55,po-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];st.view='';press('views',st.view);draw()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
 const zm=f=>{zoom=Math.max(.35,Math.min(1.5,zoom*f));draw()};
+/* 滑鼠滾輪縮放：往前滾放大，往後滾縮小；同一格畫面內的滾動合併成一次重畫 */
+let wf=1,wq=0;cv.addEventListener('wheel',e=>{e.preventDefault();const d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:1);wf*=Math.exp(Math.max(-150,Math.min(150,d))*(e.ctrlKey?.008:.0012));if(!wq)wq=requestAnimationFrame(()=>{const f=wf;wf=1;wq=0;zm(f)})},{passive:false});
 
 /* ---------- 介面 ---------- */
 const press=(id,v)=>$(id).querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
