@@ -198,17 +198,27 @@ const M=(c,o={})=>new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBTo
 /* 攝影棚式的環境反光，只給金屬件用，鈦管才有霧面金屬的明暗 */
 const EV=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,64);[[0,'#ffffff'],[.3,'#f4f2ee'],[.47,'#b9b6b0'],[.53,'#77746f'],[.75,'#8d8a84'],[1,'#a5a29b']].forEach(q=>gr.addColorStop(...q));x.fillStyle=gr;x.fillRect(0,0,64,64);
  const t=new T.CanvasTexture(c);t.mapping=T.EquirectangularReflectionMapping;t.encoding=T.sRGBEncoding;const p=new T.PMREMGenerator(ren),e=p.fromEquirectangular(t).texture;t.dispose();p.dispose();return e})();
-const ti=M(0xc4bdb2,{metalness:.85,roughness:.36,envMap:EV,envMapIntensity:.9}),blk=M(0x1c1d1f,{roughness:.5}),steelL=M(0xe2e4e6,{metalness:.9,roughness:.2,envMap:EV}),rub=M(0x26272a,{roughness:.95}),carb=M(0x3c4045,{roughness:.35,side:T.DoubleSide,transparent:true,opacity:.86}),skin=M(0xd9a27f),shoe=M(0xf0efe9),conc=M(0xb8b5ac),wood=M(0xa8784a),steel=M(0x3b3d40,{metalness:.4}),red=M(0xb3121d),ora=M(0xe8590c);
+const ti=M(0xc4bdb2,{metalness:.85,roughness:.36,envMap:EV,envMapIntensity:.9}),blk=M(0x1c1d1f,{roughness:.5}),gho=M(0x2f7de1,{roughness:.8,emissive:new T.Color(0x04142e)}),steelL=M(0xe2e4e6,{metalness:.9,roughness:.2,envMap:EV}),rub=M(0x26272a,{roughness:.95}),carb=M(0x3c4045,{roughness:.35,side:T.DoubleSide,transparent:true,opacity:.86}),skin=M(0xd9a27f),shoe=M(0xf0efe9),conc=M(0xb8b5ac),wood=M(0xa8784a),steel=M(0x3b3d40,{metalness:.4}),red=M(0xb3121d),ora=M(0xe8590c);
 const add=(o,geom,mat,p)=>{const m=new T.Mesh(geom,mat);if(p)m.position.copy(p);m.castShadow=m.receiveShadow=true;o.add(m);return m};
 function rod(o,a,b,r1,r2,mat,caps=true){const d=b.clone().sub(a),m=add(o,new T.CylinderGeometry(r2,r1,d.length(),18),mat,a.clone().add(b).multiplyScalar(.5));m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());if(caps){add(o,new T.SphereGeometry(r1,18,12),mat,a);add(o,new T.SphereGeometry(r2,18,12),mat,b)}return m}
 const tube=(o,pts,r,mat,n=48)=>add(o,new T.TubeGeometry(new T.CatmullRomCurve3(pts,false,'centripetal'),n,r,14),mat);
 const cyl=(o,a,b,r,mat)=>rod(o,a,b,r,r,mat,false),mix=(a,b,t)=>a.clone().lerp(b,t);
-function chair(o,k,c,g){const b=BODY[k],hw=c.W*IN/2-1.6,fw=b.FW*IN/2+1.3,yo=-1.6,p3=(p,z)=>V(p[0],p[1],z);
+function lines(k,c,g){const b=BODY[k],hw=c.W*IN/2-1.6,fw=b.FW*IN/2+1.3,yo=-1.6,Q=s=>V(g.Q[0],g.Q[1]+yo,hw*s),F0=s=>V(g.T[0]+g.d[0]/g.d[1]*6.4,g.T[1]+6.4,fw*s),y=g.T[1]-1.95,x=g.T[0],yt=g.T[1]+7.4,xt=x+g.d[0]/g.d[1]*(yt-g.T[1]),R=3.4;
+ const bend=z=>[0,1,2,3,4,5,6].map(i=>{const a=i*Math.PI/12;return V(x,y+R-R*Math.sin(a),z*(fw-R+R*Math.cos(a)))}),bl=bend(-1),br=bend(1).reverse();
+ return{Q,F0,bl,br,frame:s=>{const h=hw*s,q=Q(s),e=F0(s);return[V(g.P[0],g.P[1]+yo,h),V((g.P[0]+g.F[0])/2,(g.P[1]+g.F[1])/2+yo,h),V(g.F[0],g.F[1]+yo,h),...g.arc.map(p=>V(p[0],p[1]+yo,h)),mix(q,e,.12),mix(q,e,.5),e]},foot:[V(xt,yt,-fw),...bl,V(x,y,0),...br,V(xt,yt,fw)],top:s=>V(g.back[0]*28,g.P[1]+g.back[1]*28,hw*s)}}
+/* 對照組：只畫主要輪廓，比實車細一點。尺寸一樣的地方會藏在車管裡，只有不同的地方露出來 */
+function ghost(o,k,c,g,wheels){const G=new T.Group(),m=gho,n=lines(k,c,g),b=BODY[k],hw=c.W*IN/2-1.6,fw=b.FW*IN/2+1.3;o.add(G);
+ for(const s of[-1,1]){tube(G,n.frame(s),1.32,m,72);rod(G,V(g.P[0],g.P[1],hw*s),n.top(s),1.1,1.1,m);
+  if(wheels){const W=new T.Group();W.position.set(g.ax[0],g.ax[1],g.axz*s);W.rotation.x=-s*g.ca;W.scale.set(g.sc,g.sc,1);G.add(W);add(W,new T.TorusGeometry(28.8,1,10,72),m)}
+  const C=add(G,new T.TorusGeometry(g.cr-1.25,1,10,40),m,V(g.cx,g.cr,s*(fw+6)))}
+ tube(G,n.foot,1.1,m,80);{const w=b.FW*IN/2-.8,x=g.T[0]+.1,y=g.T[1]-.3;tube(G,[V(x,y,-w),V(x-9,y,-w),V(x-12.4,y,-w+3.6),V(x-12.4,y,w-3.6),V(x-9,y,w),V(x,y,w)],.24,m,50)}
+ j3(G,c,g,m);G.traverse(e=>{if(e.isMesh)e.castShadow=e.receiveShadow=false})}
+function chair(o,k,c,g){const LN=lines(k,c,g);const b=BODY[k],hw=c.W*IN/2-1.6,fw=b.FW*IN/2+1.3,yo=-1.6,p3=(p,z)=>V(p[0],p[1],z);
  const top=[g.back[0]*28,g.P[1]+g.back[1]*28],cl=st.col[k],dlx=cl.rw==='dl',met=(q,o)=>M(CO[q][1],q==='k'?{roughness:.5}:{metalness:.45,roughness:.3,envMap:EV,envMapIntensity:.8,...o}),an=met(cl.an),hu=met(cl.hu),wh=dlx?met(cl.dl):blk,sp=dlx?blk:M(CO[cl.sp][1]);
  for(const s of[-1,1]){const h=hw*s,f=fw*s;
   /* 單管車架：座管平直，大圓弧彎下成前管；踏板管較細，從前管裡面伸出來，接縫是鎖緊環 */
-  const Q=V(g.Q[0],g.Q[1]+yo,h),F0=V(g.T[0]+g.d[0]/g.d[1]*6.4,g.T[1]+6.4,f),pt=y=>mix(Q,F0,(Q.y-y)/(Q.y-F0.y));
-  tube(o,[V(g.P[0],g.P[1]+yo,h),V((g.P[0]+g.F[0])/2,(g.P[1]+g.F[1])/2+yo,h),V(g.F[0],g.F[1]+yo,h),...g.arc.map(p=>V(p[0],p[1]+yo,h)),mix(Q,F0,.12),mix(Q,F0,.5),F0],1.6,ti,72);
+  const Q=LN.Q(s),F0=LN.F0(s),pt=y=>mix(Q,F0,(Q.y-y)/(Q.y-F0.y));
+  tube(o,LN.frame(s),1.6,ti,72);
   {const e=mix(F0,Q,.9/Q.distanceTo(F0));cyl(o,F0.clone().add(V(0,-.35,0)),e,1.78,blk)}
   rod(o,p3(g.P,h),p3(top,h),1.25,1.25,ti);
   /* 折背座：座管尾端兩片黑色側板 */
@@ -245,8 +255,7 @@ function chair(o,k,c,g){const b=BODY[k],hw=c.W*IN/2-1.6,fw=b.FW*IN/2+1.3,yo=-1.6
  rod(o,V(g.ax[0],g.R,-g.axz+2),V(g.ax[0],g.R,g.axz-2),1.9,1.9,ti);
  rod(o,V(top[0]*.2-5,g.P[1]+6,-hw),V(top[0]*.2-5,g.P[1]+6,hw),.9,.9,ti);for(const s of[-1,1])rod(o,V(top[0]*.2,g.P[1]+6,hw*s),V(top[0]*.2-5,g.P[1]+6,hw*s),.9,.9,ti);
  /* 踏板：細管在下面連成 U 形，鋁板夾在橫管上，位在兩支管子內側、往後伸 */
- {const y=g.T[1]-1.95,x=g.T[0],yt=g.T[1]+7.4,xt=x+g.d[0]/g.d[1]*(yt-g.T[1]),R=3.4,L=[V(xt,yt,-fw),V(x,y+R,-fw)],bend=z=>[0,1,2,3,4,5,6].map(i=>{const a=i*Math.PI/12;return V(x,y+R-R*Math.sin(a),z*(fw-R+R*Math.cos(a)))});
-  const l=bend(-1),q=bend(1).reverse();tube(o,[L[0],...l,V(x,y,0),...q,V(xt,yt,fw)],1.25,ti,80);for(const e of[l,q])tube(o,e,1.4,rub,12);
+ {const y=g.T[1]-1.95,x=g.T[0],l=LN.bl,q=LN.br;tube(o,LN.foot,1.25,ti,80);for(const e of[l,q])tube(o,e,1.4,rub,12);
   const w=b.FW*IN/2-.5,dp=13.4,rc=4,S=new T.Shape(),x0=.4;S.moveTo(x0,-w+1);S.lineTo(x0,w-1);S.quadraticCurveTo(x0,w,x0-1,w);S.lineTo(x0-dp+rc,w);S.quadraticCurveTo(x0-dp,w,x0-dp,w-rc);S.lineTo(x0-dp,-w+rc);S.quadraticCurveTo(x0-dp,-w,x0-dp+rc,-w);S.lineTo(x0-1,-w);S.quadraticCurveTo(x0,-w,x0,-w+1);
   for(let i=0;i<4;i++)for(let j=-1;j<=1;j++){const H=new T.Path(),cx=-4.4-i*2.1,cz=j*w*.58,a=w*.19,t=.38;H.moveTo(cx-t,cz-a);H.lineTo(cx-t,cz+a);H.absarc(cx,cz+a,t,Math.PI,0,true);H.lineTo(cx+t,cz-a);H.absarc(cx,cz-a,t,0,Math.PI,true);S.holes.push(H)}
   const P=add(o,new T.ExtrudeGeometry(S,{depth:.6,bevelEnabled:false,curveSegments:10}),blk,V(x,g.T[1],0));P.rotation.x=Math.PI/2;
@@ -259,12 +268,13 @@ j3(o,c,g);
 }
 /* J3 PA 背靠：寬、高照原廠規格，兩側往前包 2.2 吋；厚度、圓角和五金外形是示意 */
 const foam=M(0x53575d,{roughness:.95,side:T.DoubleSide}),shl=M(0x222427,{roughness:.4,metalness:.25,side:T.DoubleSide}),trim=M(0x8d9298,{roughness:.8});
-function j3(o,c,g){const H=c.bh*IN,hw=c.bw*IN/2,q=new T.Group(),nu=28,nv=16;q.position.set(...g.P,0);q.rotation.z=Math.atan2(-g.back[0],g.back[1]);o.add(q);
+function j3(o,c,g,gm){const H=c.bh*IN,hw=c.bw*IN/2,q=new T.Group(),nu=28,nv=16;q.position.set(...g.P,0);q.rotation.z=Math.atan2(-g.back[0],g.back[1]);o.add(q);
  const w=new T.Group();w.position.set(c.bf,c.bl+H/2,0);w.rotation.z=c.ba*DEG;q.add(w);
  const pt=(u,v,d)=>{const e=Math.pow(Math.abs(u),5);return V(5.6*Math.pow(Math.abs(u),2.2)-d,v*H/2*(1-.3*e),u*hw)};
  const face=(d,m,bulge)=>{const p=[],ix=[];for(let a=0;a<=nu;a++)for(let b=0;b<=nv;b++){const u=a/nu*2-1,v=b/nv*2-1,t=pt(u,v,d-bulge*(1-Math.pow(u,6))*(1-Math.pow(v,6)));p.push(t.x,t.y,t.z);if(a&&b){const n=nv+1,i=a*n+b;ix.push(i-n-1,i-n,i,i-n-1,i,i-1)}}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(ix);G.computeVertexNormals();return add(w,G,m)};
  const rim=[];for(let a=0;a<=nu;a++)rim.push([a/nu*2-1,1]);for(let b=1;b<=nv;b++)rim.push([1,1-b/nv*2]);for(let a=1;a<=nu;a++)rim.push([1-a/nu*2,-1]);for(let b=1;b<nv;b++)rim.push([-1,b/nv*2-1]);
+ if(gm){add(w,new T.TubeGeometry(new T.CatmullRomCurve3(rim.map(([u,v])=>pt(u*.985,v*.985,2.3)),true),120,.45,8,true),gm);return}
  face(1.2,foam,1.2);face(3.4,shl,0);
  {const p=[],ix=[],n=rim.length;rim.forEach(([u,v],i)=>{const a=pt(u,v,1.2),b=pt(u,v,3.4),k=(i+1)%n;p.push(a.x,a.y,a.z,b.x,b.y,b.z);ix.push(i*2,k*2,i*2+1,k*2,k*2+1,i*2+1)});const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setIndex(ix);G.computeVertexNormals();add(w,G,foam)}
  add(w,new T.TubeGeometry(new T.CatmullRomCurve3(rim.map(([u,v])=>pt(u,v,1.2)),true),160,.32,8,true),trim);
@@ -299,17 +309,13 @@ const tags=[];function tag(p,t,bad){const e=document.createElement('div');e.clas
 const finT=g=>`${Math.abs(g.fx)<.5?'前後對齊':(g.fx>0?'前 ':'後 ')+Math.abs(g.fx).toFixed(1)+' cm'}，${Math.abs(g.fy)<.5?'高低對齊':(g.fy>0?'高 ':'低 ')+Math.abs(g.fy).toFixed(1)+' cm'}`;
 function clearAll(){world.traverse(m=>{if(m.geometry)m.geometry.dispose()});scene.remove(world);world=new T.Group();scene.add(world);tags.splice(0).forEach(t=>t[1].remove())}
 function dim(o,x,y0,y1,z,mat){rod(o,V(x,y0,z),V(x,y1,z),.35,.35,mat,false);for(const y of[y0,y1])rod(o,V(x-4,y,z),V(x+4,y,z),.35,.35,mat,false)}
-const line=c=>new T.MeshBasicMaterial({color:new T.Color(c).convertSRGBToLinear(),depthTest:false,transparent:true}),oldM=line(0x2f7de1),newM=line(0xe8590c),greM=line(0x4a4e52);
+const line=c=>new T.MeshBasicMaterial({color:new T.Color(c).convertSRGBToLinear(),depthTest:false,transparent:true}),oldM=line(0x2f7de1),newM=line(0xe8590c),greM=line(0x4a4e52),whi=line(0xffffff),FV=/^(W|bw|J|K|nw)$/;
 const NEAR={c:['cas','E'],r:['H','K','J','D'],k:['bh','bw','bl','bf','ba','G']};
 function drawDiff(L,k,g,at){const c=st.cfg[k],q=BQ(k),g0=geo(k,q),ch=changes(k),has=p=>ch.some(x=>x.p===p),front=st.view==='f';
- L.traverse(m=>{if(m.isMesh||m.isInstancedMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity=.3;m.material.depthWrite=false}});
+ ghost(L,k,q,g0,Math.abs(g.ax[0]-g0.ax[0])>.05||st.view!=='s'&&Math.abs(g.axz-g0.axz)+Math.abs(g.ca-g0.ca)>.02);
  const R=(a,b,m,w=.55,o=5)=>{const x=rod(L,a,b,w,w,m,false);x.castShadow=x.receiveShadow=false;x.renderOrder=o};
- const seg=(pts,z,m,o,w)=>{for(let i=1;i<pts.length;i++)R(V(...pts[i-1],z),V(...pts[i],z),m,w,o)};
- const bar=(a,b,n,m,o)=>{R(a,b,m,.45,o);for(const p of[a,b])R(p.clone().addScaledVector(n,-1.6),p.clone().addScaledVector(n,1.6),m,.45,o)};
- [[g0,q,oldM,5],[g,c,newM,6]].forEach(([G,C,m,o])=>{const hw=C.W*IN/2-1.3;for(const s of front?[-1,1]:[1]){
-   seg([[G.P[0]+G.back[0]*28,G.P[1]+G.back[1]*28],G.P,G.F,...G.arc,G.T,G.FR],hw*s,m,o);
-   if((has('H')||has('K')||has('J')||has('W'))&&s===1||front){const t=new T.Mesh(new T.TorusGeometry(G.R,.4,6,80),m);t.position.set(G.ax[0],G.ax[1],G.axz*s);t.rotation.x=-s*G.ca;t.renderOrder=o;L.add(t);if(!front){const d=new T.Mesh(new T.SphereGeometry(1.1,16,12),m);d.position.set(G.ax[0],G.ax[1],G.axz);d.renderOrder=o;L.add(d)}}}});
- const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p||foc&&!NEAR[foc].includes(p))return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);const E=tags[tags.length-1][1];E.classList.add('df');E.dataset.p=p;E.tabIndex=0;E.setAttribute('role','button')};
+  const bar=(a,b,n,m,o)=>{for(const[t,w,z]of[[whi,.85,o-.5],[m,.45,o]]){R(a,b,t,w,z);for(const p of[a,b])R(p.clone().addScaledVector(n,-1.6),p.clone().addScaledVector(n,1.6),t,w,z)}};
+ const z=g.axz,lab=(p,x,y,zz=z)=>{const i=ch.findIndex(e=>e.p===p);if(i<0||fd&&fd!==p||foc&&!NEAR[foc].includes(p)||!foc&&!fd&&FV.test(p)!==front)return;const e=ch[i];tag(at(x,y,zz),(i+1)+' '+e.name.replace('座布前緣到踏板','踏板距離')+'\n'+e.a+' → '+e.b);const E=tags[tags.length-1][1];E.classList.add('df');E.dataset.p=p;E.tabIndex=0;E.setAttribute('role','button')};
  const each=f=>{f(g0,q,oldM,0,5);f(g,c,newM,1,6)};
  if(!front){
   if(has('E')&&(!fd||fd==='E'))each((G,C,m,i,o)=>{const x=-i*3;bar(V(G.F[0]+x,G.F[1],z),V(G.FR[0]+x,G.FR[1],z),V(1,0,0),m,o)});
@@ -329,8 +335,7 @@ function drawDiff(L,k,g,at){const c=st.cfg[k],q=BQ(k),g0=geo(k,q),ch=changes(k),
 /* 尺寸規格：直接標在輪椅上。橘框是和報價單不同的，灰框相同 */
 const inch=v=>v+'″ / '+(v*IN).toFixed(1)+' cm';
 function drawSpec(L,k,g,at){const c=st.cfg[k],b=BODY[k],ch=changes(k),has=p=>ch.some(x=>x.p===p),z=g.axz,front=st.view==='f';
- L.traverse(m=>{if(m.isMesh||m.isInstancedMesh){m.castShadow=false;m.material=m.material.clone();m.material.transparent=true;m.material.opacity*=.55}});
- const R=(a,q,m)=>{const x=rod(L,a,q,.42,.42,m,false);x.castShadow=x.receiveShadow=false;x.renderOrder=6},bar=(a,q,n,p)=>{const m=has(p)?newM:greM;R(a,q,m);for(const e of[a,q])R(e.clone().addScaledVector(n,-1.6),e.clone().addScaledVector(n,1.6),m)};
+ const R=(a,q,m)=>{for(const[t,w,z]of[[whi,.85,5],[m,.42,6]]){const x=rod(L,a,q,w,w,t,false);x.castShadow=x.receiveShadow=false;x.renderOrder=z}},bar=(a,q,n,p)=>{const m=has(p)?newM:greM;R(a,q,m);for(const e of[a,q])R(e.clone().addScaledVector(n,-1.6),e.clone().addScaledVector(n,1.6),m)};
  const t=(x,y,zz,w,p)=>{tag(at(x,y,zz),w);const e=tags[tags.length-1][1];e.classList.add('sp');if(has(p)||p==='K')e.classList.add('ch')};
  const X=V(1,0,0),Y=V(0,1,0),sm=stage.clientWidth<560,v=(n,q)=>n+'\n'+q+'″';
  if(foc==='k'||/^[bq]$/.test(st.view)){t(0,g.P[1]+g.bTop+12,0,'J3 PA 背靠\n寬 '+c.bw+'″ × 高 '+c.bh+'″',has('bw')?'bw':'bh');if(foc)return}
@@ -379,15 +384,19 @@ function build(){clearAll();const list=st.both?['m','f']:[st.who];
  }draw()}
 
 /* ---------- 視角 ---------- */
-const VIEWS={s:['側面',0,1.5],f:['正面',1.45,1.36],q:['斜前',.72,1.28],b:['斜後',-.75,1.2],c:['前輪',.8,1.35],r:['後輪',.35,1.4],k:['背靠',-.95,1.25]};let foc='',az=0,po=1.5,zoom=1;
+const VIEWS={s:['側面',0,1.5],f:['正面',1.45,1.36],q:['斜前',.72,1.28],b:['斜後',-.75,1.2],c:['前輪',.8,1.35],r:['後輪',.35,1.4],k:['背靠',-.95,1.25]};let foc='',az=0,po=1.5,zoom=1,now=null,mv=null;const calm=matchMedia('(prefers-reduced-motion:reduce)'),glide=()=>{if(now&&!calm.matches&&!document.hidden)mv={t:performance.now(),f:now}};
 function draw(){const w=stage.clientWidth,h=stage.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;const two=st.both,need=two&&Math.abs(az)>.3?265:215;let dist=zoom*Math.max(172/(2*Math.tan(15*DEG)),need/(2*Math.tan(15*DEG)*cam.aspect))*1.12;const c=V(st.scene==='flat'?-5:8,66,0);
  if(st.bare&&st.scene==='flat'&&!two){const k=2*Math.tan(15*DEG);c.set(-10,37,0);dist=zoom*Math.max(118/k,135/(k*cam.aspect))}
  if(foc){const g=geo(st.who,st.cfg[st.who]);c.set(...(foc==='k'?[-37,g.P[1]+(st.scene==='j3'?24:16),0]:foc==='c'?[g.cx-33,14,8]:[g.ax[0]-35,30,g.axz]));dist=zoom*(foc==='c'?105:foc==='k'?(st.scene==='j3'?145:115):165)/Math.min(1,cam.aspect)}
  if(dg()&&!foc){const g=geo(st.who,st.cfg[st.who]),F={E:[(g.B[0]+g.T[0])/2+10,(g.B[1]+g.T[1])/2],C:[g.F[0]+18,g.F[1]-6],D:[-14,g.P[1]-6],H:[5,24],bh:[2,g.P[1]+14]}[st.view==='f'?'':fd],k=2*Math.tan(15*DEG);c.set((F?F[0]:st.view==='f'?19:22)-35,F?F[1]:35,g.axz*(st.view==='s'?1:0));dist=zoom*Math.max((F?58:98)/k,(F?58:st.view==='f'?128:142)/(k*cam.aspect))}
- cam.position.set(c.x+dist*Math.sin(po)*Math.sin(az),c.y+dist*Math.cos(po),dist*Math.sin(po)*Math.cos(az));cam.lookAt(c);cam.updateProjectionMatrix();cam.updateMatrixWorld();ren.render(scene,cam);
- for(const[p,e]of tags){const q=p.clone().project(cam),hw=e.offsetWidth/2+4,hh=e.offsetHeight/2+4;e.style.left=Math.max(hw,Math.min(w-hw,(q.x+1)/2*w))+'px';e.style.top=Math.max(hh,Math.min(h-hh,(1-q.y)/2*h))+'px'}}
+ let A=az,P=po;if(mv){const t=Math.min(1,(performance.now()-mv.t)/320),e=1-(1-t)**3,f=mv.f;A=f.A+(az-f.A)*e;P=f.P+(po-f.P)*e;dist=f.d+(dist-f.d)*e;c.lerpVectors(f.c,c,e);if(t<1)requestAnimationFrame(draw);else mv=null}
+ now={A,P,d:dist,c:c.clone()};cam.position.set(c.x+dist*Math.sin(P)*Math.sin(A),c.y+dist*Math.cos(P),dist*Math.sin(P)*Math.cos(A));cam.lookAt(c);cam.updateProjectionMatrix();cam.updateMatrixWorld();ren.render(scene,cam);
+ const ob=[$('zoom'),$('leg')].filter(e=>!e.hidden&&e.offsetWidth).map(e=>({x:e.offsetLeft+e.offsetWidth/2,y:e.offsetTop+e.offsetHeight/2,w:e.offsetWidth/2+3,h:e.offsetHeight/2+3,fix:1}));
+ const bx=tags.map(([p,e])=>{const q=p.clone().project(cam);return{e,x:(q.x+1)/2*w,y:(1-q.y)/2*h,w:e.offsetWidth/2+3,h:e.offsetHeight/2+3}}),cl=b=>{b.x=Math.max(b.w+1,Math.min(w-b.w-1,b.x));b.y=Math.max(b.h+1,Math.min(h-b.h-1,b.y))};bx.forEach(cl);
+ for(let n=0;n<24;n++){let hit=0;for(let i=0;i<bx.length;i++)for(const q of[...bx.slice(i+1),...ob]){const a=bx[i],ox=a.w+q.w-Math.abs(a.x-q.x),oy=a.h+q.h-Math.abs(a.y-q.y);if(ox<=.5||oy<=.5)continue;hit=1;const k=q.fix?1:.5,ax=ox<oy?'x':'y',o=Math.min(ox,oy)+.5,sg=a[ax]<q[ax]||a[ax]===q[ax]&&i%2?-1:1;a[ax]+=sg*o*k;if(!q.fix)q[ax]-=sg*o*k;cl(a);if(!q.fix)cl(q)}if(!hit)break}
+ for(const b of bx){b.e.style.left=b.x+'px';b.e.style.top=b.y+'px'}}
 let drag=null;const cv=ren.domElement;
-cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointerdown',e=>{mv=null;drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)});
 cv.addEventListener('pointermove',e=>{if(!drag)return;az-=(e.clientX-drag[0])*.008;if(e.pointerType==='mouse')po=Math.max(.35,Math.min(1.55,po-(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];st.view='';press('views',st.view);draw()});
 for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>drag=null);
 const zm=f=>{zoom=Math.max(.35,Math.min(1.5,zoom*f));draw()};
@@ -412,9 +421,14 @@ $('ctl').innerHTML=GR.map((g,i)=>`<details${i?'':' open'}><summary>${g[0]}<span 
 const cmT=(v,u)=>u==='″'?` ${(v*IN).toFixed(1)} cm`:'';
 function say(i,v,q){const u=i.dataset.u,ch=q!==undefined&&Math.abs(q-v)>1e-6;$('o'+i.id).innerHTML=(ch?`<s>${q+u}</s> `:'')+`<b>${v+u}</b>${cmT(v,u)}`;$('l'+i.id).classList.toggle('ch',ch)}
 /* 拉寬度就轉正面、拉高度就轉側面，改變才看得到 */
-$('ctl').oninput=e=>{const k=e.target.dataset.k;st.cfg[st.who][k]=+e.target.value;
- if(k==='sT'&&dg()){st.scene='flat';setView('s')}else if(dg()&&!fd){const v=/^(W|bw|J|K|nw)$/.test(k)?'f':'s';if(st.view!==v&&!(foc==='k'&&k[0]==='b'))setView(v)}sync()};
-$('env').oninput=e=>{st.env[e.target.dataset.k]=+e.target.value;sync()};
+let nt={},sq=0;const soon=()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;sync()})};
+/* 前座高不低於後座高；踏板至少離地 2.5 cm，不夠就縮短座布到踏板 */
+function fixup(k,c,p){nt={};if(c.D>c.C){if(p==='D'){c.C=c.D;nt.C='後座高不能比前座高還高，所以跟著升高。'}else{c.D=c.C;nt.D='後座高不能比前座高還高，所以跟著降低。'}}
+ const e=c.E;while(geo(k,c).clear<2.5&&c.E>13.5)c.E-=.5;if(c.E!==e)nt.E='再長踏板會碰到地，最多到 '+c.E+'″。'}
+let sn=null;$('ctl').addEventListener('change',()=>{sn=null});
+$('ctl').oninput=e=>{const k=e.target.dataset.k;if(!sn||sn.k!==k||sn.w!==st.who)sn={k,w:st.who,c:{...st.cfg[st.who]}};st.cfg[st.who]={...sn.c,[k]:+e.target.value};fixup(st.who,st.cfg[st.who],k);
+ if(k==='sT'&&dg()){st.scene='flat';setView('s')}else if(dg()&&!fd&&st.view){const v=/^(W|bw|J|K|nw)$/.test(k)?'f':'s';if(st.view!==v&&!(foc==='k'&&k[0]==='b')){const z=zoom;setView(v);zoom=z}}soon()};
+$('env').oninput=e=>{st.env[e.target.dataset.k]=+e.target.value;soon()};
 function go(v){const was=st.scene;st.scene=v;if(v==='diff'&&!changes(st.who).length)st.base='q';if(v==='diff'&&!changes(st.who).length)st.cfg[st.who]={...PRE[st.who].s[1]};if(v==='hang')st.bare=false;
  if(!(dg()&&(was==='diff'||was==='spec')))setView(v==='flat'?'q':v==='hang'?'r':v==='j3'?'k':v==='door'?'f':'s');fd='';if(dg())st.both=false;envUI();sync()}
 const TRY={curb:'過坎',ramp:'上斜坡',up:'坡上後翻',door:'過門',table:'進餐桌',hang:'雙手垂放',j3:'背靠高低'};let last='curb';
@@ -427,25 +441,25 @@ $('tabs').onkeydown=e=>{const a=Object.keys(TB),d={ArrowRight:1,ArrowLeft:-1}[e.
 btns('who',{m:'男方',f:'女方',both:'並排'},v=>{fd='';if(v==='both'){st.both=true;st.scene='flat';envUI();setView('q');st.both=true}else{st.who=v;st.both=false;if(st.scene==='diff'&&!changes(v).length)st.base='q';if(st.scene==='diff'&&!changes(v).length)st.cfg[v]={...PRE[v].s[1]}}sync()});
 btns('base',{q:'報價單',s:'建議尺寸'},v=>{st.base=v;fd='';sync()});
 /* 踏板離地：一格 0.5″。移踏板＝改座布到踏板；動座高＝前後座高一起加減，踏板跟著車架走 */
-const LR={C:[16,21],D:[14.5,20],E:[13.5,19]},lift=(c,by,n)=>by==='seat'?{...c,C:c.C+.5*n,D:c.D+.5*n}:{...c,E:c.E-.5*n},okL=c=>['C','D','E'].every(p=>c[p]>=LR[p][0]&&c[p]<=LR[p][1]);
+const LR={C:[16,21],D:[14.5,20],E:[13.5,19]},lift=(c,by,n)=>by==='seat'?{...c,C:c.C+.5*n,D:c.D+.5*n}:{...c,E:c.E-.5*n},okL=c=>['C','D','E'].every(p=>c[p]>=LR[p][0]&&c[p]<=LR[p][1])&&geo(st.who,c).clear>=2.5;
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function step(n){const k=st.who,c=lift(st.cfg[k],st.by,n);if(!okL(c))return;if(same(st.cfg[k],{...PRE[k].s[1]}))st.base='s';st.cfg[k]=c;if(st.scene==='spec'){st.scene='diff';setView('s')}fd='';if(st.scene==='diff'&&!changes(k).length)st.base='q';sync()}
+function step(n){nt={};sn=null;const k=st.who,c=lift(st.cfg[k],st.by,n);if(!okL(c))return;if(same(st.cfg[k],{...PRE[k].s[1]}))st.base='s';st.cfg[k]=c;if(st.scene==='spec'){st.scene='diff';setView('s')}fd='';if(st.scene==='diff'&&!changes(k).length)st.base='q';sync()}
 $('lup').onclick=()=>step(1);$('ldn').onclick=()=>step(-1);
 btns('by',{E:'移踏板',seat:'動座高'},v=>{const k=st.who,c=st.cfg[k],p=PRE[k].s[1];if(v!==st.by){const n=st.by==='seat'?(c.C-p.C)/.5:(p.E-c.E)/.5,d=lift(lift(c,st.by,-n),v,n);if(okL(d))st.cfg[k]=d}st.by=v;fd='';sync()});
-btns('presets',{q:'報價單',s:'建議尺寸'},v=>{st.cfg[st.who]={...PRE[st.who][v][1]};fd='';sync()});
+btns('presets',{q:'報價單',s:'建議尺寸'},v=>{nt={};sn=null;st.cfg[st.who]={...PRE[st.who][v][1]};fd='';sync()});
 btns('views',Object.fromEntries(['s','f','q','b','c','r','k'].map(k=>[k,VIEWS[k][0]])),v=>{setView(v);sync()});
 $('zin').onclick=()=>zm(.8);$('zout').onclick=()=>zm(1.25);
 $('bare').onchange=e=>{st.bare=e.target.checked;sync()};
 const pick=e=>{const t=e.target.closest?.('.tag.df');if(!t||e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const p=fd===t.dataset.p?'':t.dataset.p;setView(/^([WKJ]|bw)$/.test(t.dataset.p)?'f':'s');fd=p;sync()};
 stage.addEventListener('click',pick);stage.addEventListener('keydown',pick);
-function setView(v){st.view=v;fd='';if(dg())st.both=false;foc=/^[crk]$/.test(v)?v:'';zoom=1;if(foc)st.both=false;az=VIEWS[v][1];po=VIEWS[v][2];if(st.scene!=='flat'&&(v==='s'||st.scene==='door'))st.both=false;if(st.scene==='hang'&&v==='r'){az=0;po=Math.PI/2}if(st.scene==='j3'&&v==='k'){az=-.3;po=1.45}}
+function setView(v){glide();st.view=v;fd='';if(dg())st.both=false;foc=/^[crk]$/.test(v)?v:'';zoom=1;if(foc)st.both=false;az=VIEWS[v][1];po=VIEWS[v][2];if(st.scene!=='flat'&&(v==='s'||st.scene==='door'))st.both=false;if(st.scene==='hang'&&v==='r'){az=0;po=Math.PI/2}if(st.scene==='j3'&&v==='k'){az=-.3;po=1.45}}
 function colUI(){const c=st.col[st.who],a=document.activeElement?.id;
  $('col').innerHTML=['an','rw',c.rw==='dl'?'dl':'sp','hu'].map(k=>{const[t,n,o]=COLS[k],B=(v,l,x)=>`<button type="button" class="sw" id="q${k}${v}" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${x}${l}</button>`;
   return `<fieldset><legend>${t}</legend>${n?`<small>${n}</small>`:''}<div class="row">${k==='rw'?Object.entries(RW).map(([v,l])=>B(v,l,'')).join(''):[...o].map(v=>B(v,CO[v][0],`<i style="background:#${CO[v][1].toString(16).padStart(6,'0')}"></i>`)).join('')}</div></fieldset>`}).join('')+'<p class="fix">車架固定鈦原色緞面。背靠、側板、手推圈、輪胎和座布沒有顏色可選。</p>';if(a?.[0]==='q')$(a)?.focus()}
 $('col').onclick=e=>{const b=e.target.closest('button');if(b){st.col[st.who][b.dataset.k]=b.dataset.v;if(dg()){st.scene='flat';setView('q')}sync()}};
 function envUI(){$('env').innerHTML=sl('e',EL[st.scene]||[])}
 function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k],Q=BQ(k);
- for(const[x]of FL){const i=$('c'+x);i.value=c[x];say(i,c[x],Q[x]);const h=HINT[k][x]||HB[x]||'';$('hc'+x).textContent=h;$('hc'+x).hidden=!h}
+ for(const[x]of FL){const i=$('c'+x);i.value=c[x];say(i,c[x],Q[x]);const h=nt[x]||HINT[k][x]||HB[x]||'';$('hc'+x).textContent=h;$('hc'+x).hidden=!h}
  GR.forEach((g,i)=>{const n=g[2].filter(x=>Math.abs(Q[x[0]]-c[x[0]])>1e-6).length;$('sum'+i).textContent=g[1](c)+(n?`，改 ${n} 項`:'')});
  for(const[x]of EL[st.scene]||[]){const i=$('e'+x);i.value=e[x];say(i,e[x])}
  $('fix').textContent=`不能調的：座深 ${b.D}″、踏板寬 ${b.FW}″、前管 85°、背管高 11″、後輪 ${c.wh}″。`;
@@ -484,7 +498,7 @@ function sync(){colUI();const k=st.who,c=st.cfg[k],e=st.env,b=BODY[k],Q=BQ(k);
  $('res').innerHTML=R.map(x=>x.length<2?`<h2>${x[0]}</h2>`:`<div${x[3]?' class="no"':''}><span>${x[0]}${x[3]?`<i>${x[3]}</i>`:''}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('');
  if(fd&&!changes(k).some(x=>x.p===fd))fd='';
  $('leg').hidden=!dg();$('leg').classList.toggle('up',st.view==='f');$('leg').innerHTML=st.scene==='diff'?(changes(k).length?'<span><i style="background:#2f7de1"></i>'+BN()+'</span><span><i style="background:#e8590c"></i>現在</span>':'<span>和'+BN()+'一樣，沒有差別</span>'):'<span><i style="background:#e8590c"></i>和'+BN()+'不同</span>';
- $('tip').hidden=!st.both&&(st.scene!=='diff'||!changes(k).length);$('tip').textContent=st.both?`現在調的是${b.n}，要換人就點上面的名字。`:fd?'再點一次標籤，回到全部。':'點圖上的標籤，可以放大看那一項。';
+ $('tip').hidden=!st.both&&(st.scene!=='diff'||!changes(k).length);$('tip').textContent=st.both?`現在調的是${b.n}，要換人就點上面的名字。`:fd?'再點一次標籤，回到全部。':(n=>'點標籤可以放大看。'+(n?'另有 '+n+' 項要看'+(st.view==='f'?'側':'正')+'面。':''))(changes(k).filter(x=>!/^(n|cu|sT)/.test(x.p)&&FV.test(x.p)!==(st.view==='f')).length);
  let t='',bad=false;
  if(st.scene==='hang')t=`手自然垂下，指尖在後輪軸心的${finT(g)}。`;
  if(st.scene==='j3')t=`背靠上緣離座布 ${f1(g.bTop)} cm，比骨盆後上緣高 ${f1(g.bTop-g.psis)} cm。`;
